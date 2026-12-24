@@ -1,0 +1,933 @@
+[
+ {
+  "title": "About Huy",
+  "about": "",
+  "section": "Background",
+  "url": "/#about",
+  "sentences": [
+   "BA Lead on a national government data lakehouse.",
+   "Now building toward data science and GIS.",
+   "I'm a data-focused Business Analyst with 4+ years across enterprise lakehouse, analytics and ERP projects in Vietnam and the U.S.",
+   "At Viettel Solutions I lead a 10-person BA team, turning business questions into KPI definitions, data models and governance rules that engineers can build on.",
+   "I hold a B.S. in Information Systems Management from Bowling Green State University."
+  ]
+ },
+ {
+  "title": "About Huy",
+  "about": "",
+  "section": "Plans",
+  "url": "/#about",
+  "sentences": [
+   "From February 2027 I'll be studying for a Master of Data Science at the University of Waikato, with an AI endorsement and GIS electives.",
+   "I want to combine data engineering with machine learning and spatial analysis, the direction my GeoLakehouse and Risk Lab projects are taking."
+  ]
+ },
+ {
+  "title": "About Huy",
+  "about": "",
+  "section": "Learning",
+  "url": "/#about",
+  "sentences": [
+   "Coursera Guided Project: Twitter sentiment analysis."
+  ]
+ },
+ {
+  "title": "Certifications",
+  "about": "",
+  "section": "Certifications",
+  "url": "/#certifications",
+  "sentences": [
+   "SQL (Advanced), HackerRank.",
+   "Google Data Analytics, Google · Coursera.",
+   "Google Business Intelligence, Google · Coursera.",
+   "Microsoft Certified: Data Analyst Associate, Microsoft.",
+   "Jr Penetration Tester (legacy), TryHackMe.",
+   "Penetration Tester, Hack The Box.",
+   "IELTS, IDP."
+  ]
+ },
+ {
+  "title": "Enterprise Lakehouse for a Government Ministry",
+  "about": "National government ministry (name withheld)",
+  "section": "Overview",
+  "url": "/experience/enterprise-lakehouse",
+  "sentences": [
+   "Turning 18 source systems and 2,000+ KPI requests into governed, AI-ready data products.",
+   "Role: BA Lead (10-member BA team).",
+   "Organisation: National government ministry (name withheld).",
+   "Period: May 2025 – present.",
+   "Tools: Kafka, Debezium (CDC), Apache Airflow, Apache Iceberg, PostgreSQL, Apache Superset, MCP, MDM, Metadata management."
+  ]
+ },
+ {
+  "title": "Enterprise Lakehouse for a Government Ministry",
+  "about": "National government ministry (name withheld)",
+  "section": "Context",
+  "url": "/experience/enterprise-lakehouse#context",
+  "sentences": [
+   "A national government ministry runs about ten departments, each on its own business systems.",
+   "Data for reporting lived in 18 separate source systems with different schemas, owners and data quality.",
+   "Every department kept its own spreadsheets of KPIs, so the same metric could have several definitions.",
+   "The ministry commissioned an enterprise lakehouse to bring that data together, govern it, and serve it to BI dashboards and an AI assistant."
+  ]
+ },
+ {
+  "title": "Enterprise Lakehouse for a Government Ministry",
+  "about": "National government ministry (name withheld)",
+  "section": "My role",
+  "url": "/experience/enterprise-lakehouse#my-role",
+  "sentences": [
+   "I lead a 10-member business analysis team.",
+   "We own the requirements and data design between the business departments and the engineering team:",
+   "Source analysis: database structures, data flows, CDC readiness and data quality for all 18 systems.",
+   "KPI analysis: turning 2,000+ KPI and reporting requests into business definitions, aggregation logic, dimensions and data-mart requirements.",
+   "Master Data and Metadata Management design: master and reference data, lineage, business glossary and governance rules.",
+   "AI readiness: structuring table metadata, schema context and KPI definitions so AI applications can find and interpret data through MCP."
+  ]
+ },
+ {
+  "title": "Enterprise Lakehouse for a Government Ministry",
+  "about": "National government ministry (name withheld)",
+  "section": "Architecture",
+  "url": "/experience/enterprise-lakehouse#architecture",
+  "sentences": [
+   "Data moves through five stages:",
+   "Ingest.",
+   "Change data capture with Debezium streams source changes into Kafka; batch loads cover systems without CDC.",
+   "Airflow orchestrates the pipelines.",
+   "Lakehouse layers.",
+   "Raw data lands in Bronze, is cleaned and standardised in Silver, and becomes business-ready in Gold.",
+   "Tables are stored in Apache Iceberg.",
+   "Master Data Management.",
+   "Entities shared across systems are cleaned, matched and merged into golden records, which are joined back into the lakehouse before any KPI is computed.",
+   "Data marts.",
+   "KPI marts read only from Gold and are served from PostgreSQL.",
+   "Consumption.",
+   "Marts flow to Superset dashboards through Kafka CDC, and an AI assistant reaches the same marts and their metadata through MCP."
+  ]
+ },
+ {
+  "title": "Enterprise Lakehouse for a Government Ministry",
+  "about": "National government ministry (name withheld)",
+  "section": "Key decisions",
+  "url": "/experience/enterprise-lakehouse#key-decisions",
+  "sentences": [
+   "Resolve master data once, before the marts.",
+   "Choice: run MDM between Silver and Gold and join golden records back into the lakehouse, instead of reconciling entities inside each data mart.",
+   "Why: with 18 systems and about ten departments, the same organisation or person appears under different codes.",
+   "If every mart reconciled entities on its own, two dashboards could count the same thing differently.",
+   "Trade-off: an extra stage between Silver and Gold, and every KPI depends on the MDM rules being agreed first.",
+   "We accepted the slower start for consistent numbers everywhere downstream.",
+   "Simple, wide marts that read only from Gold.",
+   "Choice: where it was enough, design a KPI mart as a single wide table that reads only from the Gold layer, rather than a full star schema of dimension and fact tables.",
+   "Why: the consumers are dashboards and an AI assistant that need clear, ready-to-use numbers."
+  ]
+ },
+ {
+  "title": "Enterprise Lakehouse for a Government Ministry",
+  "about": "National government ministry (name withheld)",
+  "section": "Key decisions",
+  "url": "/experience/enterprise-lakehouse#key-decisions",
+  "sentences": [
+   "Why: the consumers are dashboards and an AI assistant that need clear, ready-to-use numbers.",
+   "One table per KPI group is easier for business users to validate and for the CDC pipeline to deliver.",
+   "Trade-off: less reuse across marts and some duplicated columns.",
+   "A star schema stays the option for subject areas that need many cross-cutting dimensions.",
+   "Give the AI assistant governed definitions, not raw tables.",
+   "Choice: expose curated metadata (table descriptions, schema context, glossary terms and KPI definitions) to the AI assistant through MCP, so it answers from the same definitions the dashboards use.",
+   "Why: a language model that guesses joins over hundreds of raw tables produces confident but inconsistent numbers.",
+   "The same approach appears in industry tools: dbt's MCP server exposes governed Semantic Layer metrics to LLMs, and OpenMetadata ships an MCP server for catalog search, glossary and lineage."
+  ]
+ },
+ {
+  "title": "Enterprise Lakehouse for a Government Ministry",
+  "about": "National government ministry (name withheld)",
+  "section": "Key decisions",
+  "url": "/experience/enterprise-lakehouse#key-decisions",
+  "sentences": [
+   "The same approach appears in industry tools: dbt's MCP server exposes governed Semantic Layer metrics to LLMs, and OpenMetadata ships an MCP server for catalog search, glossary and lineage.",
+   "Trade-off: the assistant can only answer what has been defined and documented, so metadata becomes a deliverable with its own owners and review cycle."
+  ]
+ },
+ {
+  "title": "Enterprise Lakehouse for a Government Ministry",
+  "about": "National government ministry (name withheld)",
+  "section": "Data quality",
+  "url": "/experience/enterprise-lakehouse#data-quality",
+  "sentences": [
+   "For each source database we agreed data quality rules with the data owners in formal working minutes: validation and standardisation rules per layer, and how each KPI is computed from source data."
+  ]
+ },
+ {
+  "title": "Enterprise Lakehouse for a Government Ministry",
+  "about": "National government ministry (name withheld)",
+  "section": "Outcomes",
+  "url": "/experience/enterprise-lakehouse#outcomes",
+  "sentences": [
+   "18 source systems analysed for structure, data flows, CDC readiness and data quality.",
+   "2,000+ KPI and reporting requests turned into business definitions, aggregation logic, dimensions and mart requirements.",
+   "Master Data and Metadata Management designed, covering master/reference data, lineage, glossary and governance.",
+   "KPI definitions and table metadata structured for MCP, so AI applications can discover and interpret data assets and metrics.",
+   "390+ data marts designed on the Gold layer and handed over.",
+   "All KPI and report requirements signed off by the client at acceptance."
+  ]
+ },
+ {
+  "title": "Enterprise Lakehouse for a Government Ministry",
+  "about": "National government ministry (name withheld)",
+  "section": "What I learned",
+  "url": "/experience/enterprise-lakehouse#what-i-learned",
+  "sentences": [
+   "The hardest part of a lakehouse is not moving data but agreeing what it means.",
+   "Getting departments to sign off one definition per KPI did more for trust in the numbers, for both people and AI, than any pipeline change."
+  ]
+ },
+ {
+  "title": "Enterprise Lakehouse for a Government Ministry",
+  "about": "National government ministry (name withheld)",
+  "section": "Related engagement: lakehouse upgrade for a telecom operator",
+  "url": "/experience/enterprise-lakehouse#related-engagement-lakehouse-upgrade-for-a-telecom-operator",
+  "sentences": [
+   "For an overseas telecom operator that already ran a lakehouse, I compared two paths: replace the platform, or upgrade it in place.",
+   "I recommended the in-place upgrade: keep existing data flows untouched, add the new platform's management and integration features on top, and fix individual flows only when numbers are wrong or jobs are slow.",
+   "It costs less disruption today in exchange for carrying some legacy pipelines longer.",
+   "The scope also adds KPI aggregation and data preparation for AI/ML use cases."
+  ]
+ },
+ {
+  "title": "Manufacturing Analytics on ERP Data",
+  "about": "Minth Tennessee International, Lewisburg, TN",
+  "section": "Overview",
+  "url": "/experience/minth-manufacturing-analytics",
+  "sentences": [
+   "Faster, more reliable reporting for sales, production and inventory planning at an automotive parts plant.",
+   "Role: Business Analyst.",
+   "Organisation: Minth Tennessee International, Lewisburg, TN.",
+   "Period: Sep 2022 – Sep 2023.",
+   "Tools: SQL, Power BI, ERP data, MRP planning, Plex ERP."
+  ]
+ },
+ {
+  "title": "Manufacturing Analytics on ERP Data",
+  "about": "Minth Tennessee International, Lewisburg, TN",
+  "section": "Context",
+  "url": "/experience/minth-manufacturing-analytics#context",
+  "sentences": [
+   "An automotive parts plant ran sales, purchasing, production and inventory on Plex ERP.",
+   "Reports were built by extracting data manually, so production and sales KPIs arrived late, and material planning relied on numbers that were already out of date."
+  ]
+ },
+ {
+  "title": "Manufacturing Analytics on ERP Data",
+  "about": "Minth Tennessee International, Lewisburg, TN",
+  "section": "My role",
+  "url": "/experience/minth-manufacturing-analytics#my-role",
+  "sentences": [
+   "As Business Analyst I sat between the operations teams and the data: automating extraction, building KPI dashboards, and analysing material usage for planning."
+  ]
+ },
+ {
+  "title": "Manufacturing Analytics on ERP Data",
+  "about": "Minth Tennessee International, Lewisburg, TN",
+  "section": "What I built",
+  "url": "/experience/minth-manufacturing-analytics#what-i-built",
+  "sentences": [
+   "Automated SQL extraction workflows that replaced manual data pulls, so reports refreshed close to real time instead of on a manual schedule.",
+   "Two Power BI dashboards.",
+   "Production: efficiency for about 20 work centers, including injection molding, chroming, painting and assembly.",
+   "Finance: expense from purchase orders and revenue from shipments by customer.",
+   "Material usage analysis feeding MRP planning, to align what the system expected with what production actually consumed."
+  ]
+ },
+ {
+  "title": "Manufacturing Analytics on ERP Data",
+  "about": "Minth Tennessee International, Lewisburg, TN",
+  "section": "Approach",
+  "url": "/experience/minth-manufacturing-analytics#approach",
+  "sentences": [
+   "Fix the data supply before the dashboards.",
+   "Automated extraction came first, so every dashboard sat on the same refreshed data.",
+   "Tie analysis to a planning decision.",
+   "Material usage analysis was framed around the MRP plan, not as a standalone report.",
+   "Speak finance and operations.",
+   "The same data had to answer production questions on the shop floor and expense and revenue questions in finance."
+  ]
+ },
+ {
+  "title": "Manufacturing Analytics on ERP Data",
+  "about": "Minth Tennessee International, Lewisburg, TN",
+  "section": "The hard part: one efficiency measure for 20 work centers",
+  "url": "/experience/minth-manufacturing-analytics#the-hard-part-one-efficiency-measure-for-20-work-centers",
+  "sentences": [
+   "Each work center ran different parts with different cycle times, so raw output could not be compared across, say, molding and assembly.",
+   "Efficiency rate = (units produced × standard cycle time per unit) ÷ actual hours worked, in the same time unit, × 100%.",
+   "In plain terms: the standard time the output should have taken, divided by the time it actually took.",
+   "That put every work center on the same scale."
+  ]
+ },
+ {
+  "title": "Manufacturing Analytics on ERP Data",
+  "about": "Minth Tennessee International, Lewisburg, TN",
+  "section": "Outcomes",
+  "url": "/experience/minth-manufacturing-analytics#outcomes",
+  "sentences": [
+   "Recurring reports moved from manual extraction to automated, near real-time refresh.",
+   "Sales and production KPIs became available in shared dashboards instead of separate spreadsheets.",
+   "MRP planning was supported by analysis of actual material usage."
+  ]
+ },
+ {
+  "title": "Manufacturing Analytics on ERP Data",
+  "about": "Minth Tennessee International, Lewisburg, TN",
+  "section": "What I learned",
+  "url": "/experience/minth-manufacturing-analytics#what-i-learned",
+  "sentences": [
+   "In manufacturing, a report is only useful if it arrives before the planning meeting.",
+   "Speed of data was worth as much as depth of analysis."
+  ]
+ },
+ {
+  "title": "Procurement Analytics and Data Pipelines",
+  "about": "SDI Inc., Los Angeles, CA",
+  "section": "Overview",
+  "url": "/experience/sdi-procurement-analytics",
+  "sentences": [
+   "Automating how purchasing data in Coupa reaches the buyers and managers who plan with it.",
+   "Role: Operations Analyst.",
+   "Organisation: SDI Inc., Los Angeles, CA.",
+   "Period: Nov 2023 – Feb 2025.",
+   "Tools: Python, BeautifulSoup, pandas, python-docx, Power BI, DAX, Coupa, NLP (word frequency, n-grams)."
+  ]
+ },
+ {
+  "title": "Procurement Analytics and Data Pipelines",
+  "about": "SDI Inc., Los Angeles, CA",
+  "section": "Context",
+  "url": "/experience/sdi-procurement-analytics#context",
+  "sentences": [
+   "Purchasing ran on Coupa, a cloud procurement platform.",
+   "There was no direct database or API access for reporting, so weekly and monthly figures were assembled by hand."
+  ]
+ },
+ {
+  "title": "Procurement Analytics and Data Pipelines",
+  "about": "SDI Inc., Los Angeles, CA",
+  "section": "My role",
+  "url": "/experience/sdi-procurement-analytics#my-role",
+  "sentences": [
+   "As Operations Analyst I built the data flow from Coupa to the dashboards and reports the purchasing team used every week, and applied analytics to procurement data to support planning."
+  ]
+ },
+ {
+  "title": "Procurement Analytics and Data Pipelines",
+  "about": "SDI Inc., Los Angeles, CA",
+  "section": "What I built",
+  "url": "/experience/sdi-procurement-analytics#what-i-built",
+  "sentences": [
+   "Automated extraction in Python.",
+   "Logs in to Coupa, uses BeautifulSoup to reach the data tables and downloads them as CSV, a full load every run.",
+   "Raw files are kept locally as the Bronze layer.",
+   "Validation and clean-up.",
+   "Each load is checked, data types and codes are standardised, and the clean files are saved as the Silver layer.",
+   "Power BI as the Gold and serving layer.",
+   "DAX measures for the core purchasing KPIs, with three dashboards (weekly, monthly, yearly) for about five core users: buyers, operations analysts and the site manager.",
+   "Text analysis of requisitions.",
+   "Requisitions were entered as free text, with no material master.",
+   "I used simple NLP (word counts, word clouds and frequent-phrase analysis) to see which items were requested most, then weighted them by quantity and value to estimate demand.",
+   "Report automation.",
+   "A python-docx template fills the weekly and monthly Word reports with the latest figures.",
+   "I then add the qualitative commentary."
+  ]
+ },
+ {
+  "title": "Procurement Analytics and Data Pipelines",
+  "about": "SDI Inc., Los Angeles, CA",
+  "section": "Key decision: why Python for the pipeline",
+  "url": "/experience/sdi-procurement-analytics#key-decision-why-python-for-the-pipeline",
+  "sentences": [
+   "Without a direct connection, the data had to come through the web interface.",
+   "Python handled the login, scraping, cleaning and Word reports in one place, so a single script ran the whole weekly cycle."
+  ]
+ },
+ {
+  "title": "Procurement Analytics and Data Pipelines",
+  "about": "SDI Inc., Los Angeles, CA",
+  "section": "Outcomes",
+  "url": "/experience/sdi-procurement-analytics#outcomes",
+  "sentences": [
+   "The weekly cycle became extract → clean → refresh Power BI → Word report.",
+   "Buyers, operations analysts and the site manager read from the same dashboards.",
+   "Report writing time went to commentary, not copying numbers."
+  ]
+ },
+ {
+  "title": "Procurement Analytics and Data Pipelines",
+  "about": "SDI Inc., Los Angeles, CA",
+  "section": "What I learned",
+  "url": "/experience/sdi-procurement-analytics#what-i-learned",
+  "sentences": [
+   "Most reporting pain is not analysis but plumbing.",
+   "Once the data arrives on time and in one place, people start asking better questions."
+  ]
+ },
+ {
+  "title": "Availability and contact",
+  "about": "",
+  "section": "Open to roles",
+  "url": "/#contact",
+  "sentences": [
+   "Huy is open to roles of every kind across business analysis, data analytics, data engineering, data science and GIS.",
+   "He is happy to talk about full-time, part-time, contract and project-based work."
+  ]
+ },
+ {
+  "title": "Availability and contact",
+  "about": "",
+  "section": "How to contact Huy",
+  "url": "/#contact",
+  "sentences": [
+   "Email: huydcjobs@gmail.com",
+   "LinkedIn: https://www.linkedin.com/in/huy-c-36952316b/",
+   "GitHub: https://github.com/MartinnCo"
+  ]
+ },
+ {
+  "title": "Education and study plans",
+  "about": "",
+  "section": "Degree",
+  "url": "/#about",
+  "sentences": [
+   "Huy holds a B.S. in Information Systems Management from Bowling Green State University in the United States."
+  ]
+ },
+ {
+  "title": "Education and study plans",
+  "about": "",
+  "section": "Next step: Master of Data Science",
+  "url": "/#about",
+  "sentences": [
+   "From February 2027, Huy will study for a Master of Data Science at the University of Waikato, with an endorsement in Artificial Intelligence and electives in GIS.",
+   "He wants to combine data engineering with machine learning and spatial analysis, the direction his Hanoi GeoLakehouse and Portfolio Risk Lab projects are taking."
+  ]
+ },
+ {
+  "title": "Education and study plans",
+  "about": "",
+  "section": "Self-study",
+  "url": "/#about",
+  "sentences": [
+   "Huy keeps learning through hands-on projects.",
+   "In early 2024 he built an end-to-end Azure data pipeline on his own (Data Factory, Data Lake Storage, Databricks, Synapse and Power BI).",
+   "He also completed a Coursera guided project on Twitter sentiment analysis."
+  ]
+ },
+ {
+  "title": "Education and study plans",
+  "about": "",
+  "section": "Certifications",
+  "url": "/#about",
+  "sentences": [
+   "- SQL (Advanced), HackerRank",
+   "- Google Data Analytics, Google through Coursera",
+   "- Google Business Intelligence, Google through Coursera",
+   "- Microsoft Certified: Data Analyst Associate, Microsoft",
+   "- Jr Penetration Tester (legacy), TryHackMe",
+   "- Penetration Tester, Hack The Box",
+   "- IELTS, IDP"
+  ]
+ },
+ {
+  "title": "Frequently asked questions",
+  "about": "",
+  "section": "Who is Huy Co?",
+  "url": "/",
+  "sentences": [
+   "Huy is a data-focused Business Analyst with more than four years of experience across enterprise lakehouse, analytics and ERP projects in Vietnam and the United States.",
+   "He is now building toward data science and GIS."
+  ]
+ },
+ {
+  "title": "Frequently asked questions",
+  "about": "",
+  "section": "What is Huy working on now?",
+  "url": "/",
+  "sentences": [
+   "Huy is the BA Lead on a national government data lakehouse at Viettel Solutions.",
+   "Since May 2025 he has led a 10-person BA team covering 18 source systems and more than 2,000 KPI and report requirements."
+  ]
+ },
+ {
+  "title": "Frequently asked questions",
+  "about": "",
+  "section": "Has Huy led a team?",
+  "url": "/",
+  "sentences": [
+   "Yes.",
+   "Since May 2025 he has led a 10-person business analysis team on the government data lakehouse project."
+  ]
+ },
+ {
+  "title": "Frequently asked questions",
+  "about": "",
+  "section": "Has Huy worked with Power BI?",
+  "url": "/",
+  "sentences": [
+   "Yes.",
+   "He built Power BI dashboards for buyers, operations analysts and a site manager at SDI, production and finance dashboards on Plex ERP at Minth, and a three-page Power BI command center as a personal project."
+  ]
+ },
+ {
+  "title": "Frequently asked questions",
+  "about": "",
+  "section": "Does Huy have data engineering experience?",
+  "url": "/",
+  "sentences": [
+   "Yes.",
+   "He works on a lakehouse with Kafka, Debezium, Airflow, Apache Iceberg and PostgreSQL.",
+   "He built an end-to-end Azure pipeline on his own, and he wrote Python pipelines that extract, clean and load procurement data."
+  ]
+ },
+ {
+  "title": "Frequently asked questions",
+  "about": "",
+  "section": "Does Huy have machine learning experience?",
+  "url": "/",
+  "sentences": [
+   "Yes.",
+   "At SDI he built a self-initiated daily spend forecasting model that compared XGBoost, Random Forest, Gaussian Process, ARIMA and LSTM, GRU and RNN models, with XGBoost giving the best results.",
+   "Two projects in progress use LightGBM for urban growth prediction and Monte Carlo simulation for portfolio risk."
+  ]
+ },
+ {
+  "title": "Frequently asked questions",
+  "about": "",
+  "section": "Does Huy have GIS experience?",
+  "url": "/",
+  "sentences": [
+   "GIS is the direction he is moving in.",
+   "His Hanoi GeoLakehouse project, in progress, combines open satellite and map data on an H3 hexagon grid to predict urban growth.",
+   "His Master of Data Science will include GIS electives."
+  ]
+ },
+ {
+  "title": "Frequently asked questions",
+  "about": "",
+  "section": "Which industries has Huy worked in?",
+  "url": "/",
+  "sentences": [
+   "The public sector, manufacturing, and procurement and operations."
+  ]
+ },
+ {
+  "title": "Frequently asked questions",
+  "about": "",
+  "section": "What certifications does Huy have?",
+  "url": "/",
+  "sentences": [
+   "SQL (Advanced) from HackerRank; Google Data Analytics and Google Business Intelligence through Coursera; Microsoft Certified: Data Analyst Associate; Jr Penetration Tester (legacy) from TryHackMe; Penetration Tester from Hack The Box; and IELTS through IDP."
+  ]
+ },
+ {
+  "title": "Frequently asked questions",
+  "about": "",
+  "section": "Where did Huy study?",
+  "url": "/",
+  "sentences": [
+   "He holds a B.S. in Information Systems Management from Bowling Green State University.",
+   "From February 2027 he will study for a Master of Data Science at the University of Waikato."
+  ]
+ },
+ {
+  "title": "Frequently asked questions",
+  "about": "",
+  "section": "Is Huy open to new roles?",
+  "url": "/",
+  "sentences": [
+   "Yes.",
+   "He is open to roles of every kind across business analysis, data analytics, data engineering, data science and GIS."
+  ]
+ },
+ {
+  "title": "Frequently asked questions",
+  "about": "",
+  "section": "How can I contact Huy?",
+  "url": "/",
+  "sentences": [
+   "Email huydcjobs@gmail.com, or connect on LinkedIn at https://www.linkedin.com/in/huy-c-36952316b/."
+  ]
+ },
+ {
+  "title": "Frequently asked questions",
+  "about": "",
+  "section": "Where can I see Huy's code?",
+  "url": "/",
+  "sentences": [
+   "Personal projects are on GitHub at https://github.com/MartinnCo.",
+   "Work done for employers and clients is not public."
+  ]
+ },
+ {
+  "title": "Frequently asked questions",
+  "about": "",
+  "section": "Is the data in the Power BI dashboard project real?",
+  "url": "/",
+  "sentences": [
+   "No.",
+   "The E-Commerce and Smart Logistics Command Center uses synthetic data generated for the project.",
+   "Its figures are not real business results."
+  ]
+ },
+ {
+  "title": "Frequently asked questions",
+  "about": "",
+  "section": "Does Huy use AI tools in his work?",
+  "url": "/",
+  "sentences": [
+   "Yes.",
+   "He used Claude Code with the Power BI Modeling MCP server to build his Power BI dashboard project, and Claude to help build this website."
+  ]
+ },
+ {
+  "title": "Frequently asked questions",
+  "about": "",
+  "section": "How does this assistant work?",
+  "url": "/",
+  "sentences": [
+   "It searches the content of this website and returns the most relevant excerpts with links.",
+   "It does not use a large language model, and questions are not stored."
+  ]
+ },
+ {
+  "title": "Skills",
+  "about": "",
+  "section": "Business analysis",
+  "url": "/#about",
+  "sentences": [
+   "Requirements analysis for data platforms, KPI and report definitions, data modelling, data governance and master data management (MDM).",
+   "Huy leads a 10-person BA team and defined more than 2,000 KPI and report requirements on a government data lakehouse."
+  ]
+ },
+ {
+  "title": "Skills",
+  "about": "",
+  "section": "Data engineering",
+  "url": "/#about",
+  "sentences": [
+   "Lakehouse design with a Bronze, Silver and Gold layout.",
+   "Tools used at work: Kafka, Debezium (CDC), Airflow, Apache Iceberg and PostgreSQL.",
+   "On Azure: Data Factory, Data Lake Storage Gen2, Databricks (PySpark) and Synapse.",
+   "In personal projects: PostGIS, DuckDB and PyIceberg."
+  ]
+ },
+ {
+  "title": "Skills",
+  "about": "",
+  "section": "BI and analytics",
+  "url": "/#about",
+  "sentences": [
+   "Power BI (data modelling, DAX, Power Query, PBIP and PBIR), Apache Superset and SQL.",
+   "Huy has built Power BI dashboards for procurement, production and finance teams, plus a three-page Power BI command center as a personal project."
+  ]
+ },
+ {
+  "title": "Skills",
+  "about": "",
+  "section": "Python and machine learning",
+  "url": "/#about",
+  "sentences": [
+   "pandas, numpy, scikit-learn and BeautifulSoup for data pipelines, plus python-docx for automated reports.",
+   "Forecasting with XGBoost, Random Forest, Gaussian Process, ARIMA and LSTM, GRU and RNN models.",
+   "Basic NLP such as word frequency and frequent-phrase analysis.",
+   "Projects in progress use LightGBM for spatial prediction and Monte Carlo simulation for portfolio risk."
+  ]
+ },
+ {
+  "title": "Skills",
+  "about": "",
+  "section": "Tools",
+  "url": "/#about",
+  "sentences": [
+   "Git, GitHub, Claude Code and MCP servers, including the Power BI Modeling MCP server."
+  ]
+ },
+ {
+  "title": "Skills",
+  "about": "",
+  "section": "Languages",
+  "url": "/#about",
+  "sentences": [
+   "Vietnamese (native) and English.",
+   "Huy studied and worked in the United States."
+  ]
+ },
+ {
+  "title": "End-to-End Azure Data Pipeline",
+  "about": "",
+  "section": "Overview",
+  "url": "/projects/azure-data-pipeline",
+  "sentences": [
+   "Self-built end-to-end pipeline on Azure: on-premises SQL Server into a Bronze/Silver/Gold data lake, transformed with Databricks and served through Synapse to Power BI.",
+   "Period: Feb 2024 – Mar 2024.",
+   "Context: Self-study project.",
+   "Tools: SQL Server, Azure Data Factory, Data Lake Storage Gen2 / Blob, Azure Databricks (PySpark), Azure Synapse Analytics, Power BI, Azure Key Vault, Microsoft Entra ID.",
+   "Source: restored the AdventureWorks sample on an on-premises SQL Server and created a login with read access for the pipeline.",
+   "Ingestion: a Data Factory pipeline uses Lookup and ForEach to copy every table into Bronze, a Data Flow filters data, and steps are chained on success and failure.",
+   "Storage: a storage account with Data Lake Gen2 / Blob containers for Bronze, Silver and Gold; chose redundancy and access tiers, and controlled access with IAM.",
+   "Transformation: Databricks PySpark notebooks, run from Data Factory, clean Bronze into Silver and shape Silver into Gold."
+  ]
+ },
+ {
+  "title": "End-to-End Azure Data Pipeline",
+  "about": "",
+  "section": "Overview",
+  "url": "/projects/azure-data-pipeline",
+  "sentences": [
+   "Transformation: Databricks PySpark notebooks, run from Data Factory, clean Bronze into Silver and shape Silver into Gold.",
+   "Serving: a Synapse workspace on the lake; a stored procedure creates SQL views over Gold, and PySpark on a Spark pool (sized down for small files) is used for exploration.",
+   "Reporting: Power BI reports read the Synapse views.",
+   "Security: SQL credentials and keys stored in Key Vault; access through Entra ID roles and groups."
+  ]
+ },
+ {
+  "title": "E-Commerce & Smart Logistics Command Center",
+  "about": "",
+  "section": "Overview",
+  "url": "/projects/ecommerce-command-center",
+  "sentences": [
+   "A three-page Power BI dashboard for a fictional Vietnamese e-commerce and logistics business, built end to end on synthetic data.",
+   "Period: May 2026.",
+   "Context: Personal project · synthetic data.",
+   "Tools: Power BI Desktop (PBIP, PBIR, TMDL), DAX, Power Query, Python (pandas, numpy), Power BI Modeling MCP, Claude, Git.",
+   "Code: https://github.com/MartinnCo/powerbi-command-center."
+  ]
+ },
+ {
+  "title": "E-Commerce & Smart Logistics Command Center",
+  "about": "",
+  "section": "Problem",
+  "url": "/projects/ecommerce-command-center#problem",
+  "sentences": [
+   "The leadership of an e-commerce company that sells through an app, a website and a B2B channel, and delivers through six regional hubs, needs three answers in under a minute each: Are we growing profitably?",
+   "Who buys, and what drives margin?",
+   "Are we delivering on time?",
+   "Each page of the dashboard answers one of these questions."
+  ]
+ },
+ {
+  "title": "E-Commerce & Smart Logistics Command Center",
+  "about": "",
+  "section": "What I built",
+  "url": "/projects/ecommerce-command-center#what-i-built",
+  "sentences": [
+   "Synthetic data in Python.",
+   "A Star Schema generated with a fixed seed: 10,000 orders, 1,000 customers, 150 products, 6 regions and 730 days.",
+   "It simulates seasonality, channel habits by weekday, Pareto concentration, SLA-driven delays, and their effect on returns and ratings.",
+   "A validation script checks keys and business rules.",
+   "Semantic model. fact_orders with four dimensions, all one-to-many and single-direction.",
+   "28 DAX measures, each with a display folder, description and format string, edited through the Power BI Modeling MCP server.",
+   "Report as code.",
+   "A layout plan defines every visual.",
+   "A build script turns it into Power BI Project (PBIR) files for 3 pages and 47 visuals, and a checker tests for overlaps, spacing and missing fields.",
+   "Futuristic dark theme, with one accent glow per page on the most important visual.",
+   "Built with Claude as a pair-builder, in seven phases with a human check after each one."
+  ]
+ },
+ {
+  "title": "E-Commerce & Smart Logistics Command Center",
+  "about": "",
+  "section": "What I built",
+  "url": "/projects/ecommerce-command-center#what-i-built",
+  "sentences": [
+   "Built with Claude as a pair-builder, in seven phases with a human check after each one.",
+   "Every measure was validated with DAX queries against the data generator's benchmarks before it went on a page."
+  ]
+ },
+ {
+  "title": "E-Commerce & Smart Logistics Command Center",
+  "about": "",
+  "section": "Results",
+  "url": "/projects/ecommerce-command-center#results",
+  "sentences": [
+   "3 pages, 47 visuals and 28 DAX measures.",
+   "Every measure matches the generator’s benchmarks.",
+   "Each page loads in under 0.8 s in Power BI Desktop, and every DAX query runs in under 100 ms.",
+   "What the dashboard shows, 2025 → 2026: net revenue (+13.2%) $1.60M → $1.81M, gross margin 22.2%, orders 10,000, average order value $375, on-time delivery 87.2%.",
+   "All figures come from synthetic data generated for this project.",
+   "They are not real business results."
+  ]
+ },
+ {
+  "title": "Hanoi GeoLakehouse: Urban Growth Forecasting",
+  "about": "",
+  "section": "Overview",
+  "url": "/#projects",
+  "sentences": [
+   "A geospatial lakehouse to predict which land in Hanoi is likely to urbanise next.",
+   "Period: Nov 2026 – present.",
+   "Status: In progress.",
+   "Design done · data ingestion next.",
+   "Tools: PostGIS, Apache Iceberg (PyIceberg), DuckDB, H3, Google Earth Engine, LightGBM (planned), Python (uv).",
+   "Code: https://github.com/MartinnCo/hanoi-geolakehouse."
+  ]
+ },
+ {
+  "title": "Hanoi GeoLakehouse: Urban Growth Forecasting",
+  "about": "",
+  "section": "Question",
+  "url": "/#projects",
+  "sentences": [
+   "Which areas of Hanoi are most likely to become built-up by 2030 and 2035, and how do those predictions compare with the city's land-use plan?"
+  ]
+ },
+ {
+  "title": "Hanoi GeoLakehouse: Urban Growth Forecasting",
+  "about": "",
+  "section": "Plan",
+  "url": "/#projects",
+  "sentences": [
+   "Satellite and open geospatial data land in a Bronze/Silver/Gold lakehouse.",
+   "Land is aggregated onto an H3 hexagon grid, features are built per cell, and a LightGBM model (with a logistic baseline and spatial cross-validation) predicts urban growth."
+  ]
+ },
+ {
+  "title": "Hanoi GeoLakehouse: Urban Growth Forecasting",
+  "about": "",
+  "section": "Progress",
+  "url": "/#projects",
+  "sentences": [
+   "Done: Reproducible environment: Python with uv, PostGIS, DuckDB, PyIceberg, environment check script.",
+   "Done: Repository structure, central configuration and data-flow diagrams (level 0 and 1) in Mermaid.",
+   "Done: Key design decisions logged, including keeping a raw landing zone and aggregating raster data onto the H3 grid in Google Earth Engine.",
+   "Planned: Source schema in PostGIS",
+   "Planned: Bronze, Silver and Gold tables",
+   "Planned: Ingestion and data quality",
+   "Planned: H3 feature store",
+   "Planned: Forecast model and 2030/2035 maps"
+  ]
+ },
+ {
+  "title": "Portfolio Risk Lab: Monte Carlo VaR",
+  "about": "",
+  "section": "Overview",
+  "url": "/#projects",
+  "sentences": [
+   "Measuring how much a stock portfolio could lose, with historical, parametric and Monte Carlo methods.",
+   "Period: Nov 2026 – present.",
+   "Status: In progress.",
+   "Foundations done · ingestion pipeline next.",
+   "Tools: Python (uv), pandas, NumPy, DuckDB, Apache Iceberg (PyIceberg), pytest.",
+   "Code: https://github.com/MartinnCo/portfolio-risk-lab."
+  ]
+ },
+ {
+  "title": "Portfolio Risk Lab: Monte Carlo VaR",
+  "about": "",
+  "section": "Question",
+  "url": "/#projects",
+  "sentences": [
+   "For a portfolio of US stocks benchmarked against SPY, how large could a one-day or one-month loss be at 95% and 99% confidence, and which estimation method holds up best in a backtest?"
+  ]
+ },
+ {
+  "title": "Portfolio Risk Lab: Monte Carlo VaR",
+  "about": "",
+  "section": "Progress",
+  "url": "/#projects",
+  "sentences": [
+   "Done: Environment and repository, with data kept out of git.",
+   "Done: Daily prices since 2015 for the default portfolio, landed as raw batches with a manifest.",
+   "Done: Exploratory analysis: simple and log returns, volatility and annualisation, covariance, correlation and drawdown.",
+   "Done: Bronze, Silver and Gold table schemas in Iceberg, a generated data dictionary, lineage and traceability docs, with 29 passing unit tests.",
+   "Planned: Idempotent ingestion and cleaning pipeline",
+   "Planned: Historical and parametric VaR, CVaR",
+   "Planned: Monte Carlo VaR (correlated simulation, convergence, stress scenarios)",
+   "Planned: VaR backtesting and a one-page risk report"
+  ]
+ },
+ {
+  "title": "Daily Procurement Spend Forecasting",
+  "about": "",
+  "section": "Overview",
+  "url": "/projects/procurement-spend-forecasting",
+  "sentences": [
+   "A self-initiated forecasting pipeline that predicts daily purchasing spend from order history.",
+   "Role: Self-initiated, built alone.",
+   "Period: Jun 2024 – Aug 2024.",
+   "Context: Self-initiated project at SDI · company data not published.",
+   "Tools: Python, pandas, scikit-learn Pipeline, XGBoost, Random Forest, Gaussian Process, ARIMA, TensorFlow/Keras (LSTM, GRU, RNN).",
+   "Part of my work at SDI."
+  ]
+ },
+ {
+  "title": "Daily Procurement Spend Forecasting",
+  "about": "",
+  "section": "Problem",
+  "url": "/projects/procurement-spend-forecasting#problem",
+  "sentences": [
+   "I wanted to understand how customers' ordering patterns drive their purchasing spend, and whether that spend could be predicted ahead of time.",
+   "The first version forecasts daily spend for two operating sites, a few days to a couple of weeks ahead, from order history alone."
+  ]
+ },
+ {
+  "title": "Daily Procurement Spend Forecasting",
+  "about": "",
+  "section": "Data",
+  "url": "/projects/procurement-spend-forecasting#data",
+  "sentences": [
+   "Purchase-order history for two sites: order number, order date and estimated order total.",
+   "Orders were de-duplicated, then aggregated into one daily spending series.",
+   "Missing days were filled so the series had a regular daily frequency."
+  ]
+ },
+ {
+  "title": "Daily Procurement Spend Forecasting",
+  "about": "",
+  "section": "Approach",
+  "url": "/projects/procurement-spend-forecasting#approach",
+  "sentences": [
+   "I built the feature engineering as a reusable scikit-learn Pipeline of custom transformers, so the same steps run identically for training and forecasting:",
+   "Aggregate: de-duplicate orders and sum spend per day.",
+   "Calendar features: weekday, month, year, ISO week number and US federal holidays.",
+   "Lag features: spending for each of the previous 30 to 90 days.",
+   "Growth and rolling features: day-over-day growth and rolling windows from 9 to 200 days.",
+   "Scaling and clean-up: standardise spend, drop rows left incomplete by the lags.",
+   "The data was split by time (the most recent 10–20% held out), never shuffled, so the test set always came after the training set.",
+   "Over the summer I built the model, tuned it, and refined the evaluation, adding variance and deviation measures between forecast and actual spend."
+  ]
+ },
+ {
+  "title": "Daily Procurement Spend Forecasting",
+  "about": "",
+  "section": "Models compared",
+  "url": "/projects/procurement-spend-forecasting#models-compared",
+  "sentences": [
+   "XGBoost, tuned with grid search, plus a version with a custom asymmetric loss that weights one direction of forecast error more heavily than the other.",
+   "Random Forest and Gaussian Process regression.",
+   "ARIMA / auto-ARIMA as a classical time-series baseline.",
+   "Neural networks: LSTM, GRU and simple RNN models in Keras.",
+   "Models were evaluated with RMSE, MAE and R², and by plotting the last ten days of predictions against actual spend.",
+   "XGBoost gave the best results of the models compared."
+  ]
+ },
+ {
+  "title": "Daily Procurement Spend Forecasting",
+  "about": "",
+  "section": "What I learned",
+  "url": "/projects/procurement-spend-forecasting#what-i-learned",
+  "sentences": [
+   "Lag and calendar features carried most of the signal; feature importance made that visible.",
+   "With one noisy daily series, deep models were not automatically better than gradient boosting.",
+   "A custom loss is a business decision, not a technical one: it encodes which mistake costs more."
+  ]
+ },
+ {
+  "title": "Daily Procurement Spend Forecasting",
+  "about": "",
+  "section": "Next step",
+  "url": "/projects/procurement-spend-forecasting#next-step",
+  "sentences": [
+   "Extend the forecast from total spend to which products are likely to be ordered next.",
+   "Rebuild the pipeline on a public retail sales dataset, add time-series cross-validation and a simple forecast dashboard, and publish that version on GitHub."
+  ]
+ }
+]
