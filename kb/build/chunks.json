@@ -5,20 +5,10 @@
   "section": "Background",
   "url": "/#about",
   "sentences": [
-   "BA Lead on a national government data lakehouse.",
-   "Now building toward data science and GIS.",
-   "I'm Huy, a data-focused Business Analyst.",
-   "For more than four years I've turned business questions into KPI definitions, data models and governance rules that engineers can build on."
-  ]
- },
- {
-  "title": "About Huy",
-  "about": "",
-  "section": "Plans",
-  "url": "/#about",
-  "sentences": [
-   "From February 2027 I'll be studying for a Master of Data Science at the University of Waikato, with an AI endorsement and GIS electives.",
-   "I want to combine data engineering with machine learning and spatial analysis, the direction my GeoLakehouse and Risk Lab projects are taking."
+   "I'm Huy Co, a data-focused Business Analyst.",
+   "I turn scattered enterprise data into numbers people can trust, and I'm building toward data science and GIS.",
+   "For more than four years I've turned business questions into KPI definitions, data models and governance rules that engineers can build on, across a national government lakehouse, procurement and manufacturing.",
+   "I hold a B.S. in Information Systems Management from Bowling Green State University, and from February 2027 I'll study for a Master of Data Science at the University of Waikato."
   ]
  },
  {

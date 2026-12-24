@@ -84,8 +84,7 @@ def main() -> None:
         "about.md",
         "About Huy",
         "/#about",
-        f"## Background\n{profile['intro']}\n{about['bio']}\n\n"
-        f"## Plans\n{about['plan']}\n\n## Learning\n" + "\n".join(learning),
+        f"## Background\n{profile['intro']}\n{about['bio']}\n\n## Learning\n" + "\n".join(learning),
     )
     certs = yaml.safe_load(
         (content / "certifications" / "certifications.yaml").read_text("utf-8")
