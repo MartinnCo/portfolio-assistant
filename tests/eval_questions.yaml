@@ -272,6 +272,54 @@ questions:
     expect:
       - "What is Huy working on now?"
       - "/experience/enterprise-lakehouse"
+  - q: "Which tools were used in the Azure pipeline?"
+    expect:
+      - "/projects/azure-data-pipeline"
+  - q: "What does the forecasting model predict?"
+    expect:
+      - "/projects/procurement-spend-forecasting"
+  - q: "Any experience with ERP data?"
+    expect:
+      - "/experience/minth-manufacturing-analytics"
+      - "Which industries"
+      - "Who is Huy Co?"
+      - "Has Huy worked with Power BI?"
+  - q: "What was built for the purchasing team?"
+    expect:
+      - "/experience/sdi-procurement-analytics"
+      - "Has Huy worked with Power BI?"
+  - q: "Which certifications are listed?"
+    expect:
+      - "Certifications"
+      - "What certifications does Huy have?"
+  - q: "Is he available for part-time work?"
+    expect:
+      - "Open to roles"
+      - "Is Huy open to new roles?"
+  - q: "What data quality checks were in the lakehouse?"
+    expect:
+      - "/experience/enterprise-lakehouse"
+  - q: "Which languages are spoken?"
+    expect:
+      - "Languages"
+  - q: "How does this assistant find answers?"
+    expect:
+      - "How does this assistant work?"
+  - q: "Where did you study?"
+    expect:
+      - "Where did Huy study?"
+      - "Degree"
+      - "Next step: Master of Data Science"
+  - q: "What is your experience with SQL?"
+    expect:
+      - "BI and analytics"
+      - "Certifications"
+      - "What certifications does Huy have?"
+      - "/experience/minth-manufacturing-analytics"
+      - "/projects/azure-data-pipeline"
+  - q: "Can I see your code?"
+    expect:
+      - "Where can I see Huy's code?"
 
 # Not answered by the portfolio: the fallback is the right reply.
 off_topic:
@@ -296,3 +344,18 @@ off_topic:
   - "Which phone should I buy?"
   - "What is his favourite food?"
   - "Explain quantum physics"
+  - "What time does the bank open?"
+  - "Should I learn Java or Python?"
+  - "When does the library close?"
+  - "Can you write a SQL query for me?"
+  - "How do I become a data analyst?"
+  - "What is machine learning?"
+  - "Which university is best in Australia?"
+  - "Who owns the biggest company in the world?"
+  - "How do I pass the PMP exam?"
+  - "Where can I download Power BI?"
+  - "What is the score of the game?"
+  - "Is the shop open on Sunday?"
+  - "How much does a Tesla cost?"
+  - "What is the population of Hanoi?"
+  - "Do my homework"

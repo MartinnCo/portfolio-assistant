@@ -6,7 +6,7 @@ Backend cho ô "Ask about my work" trên https://martinnco.github.io. Nhận câ
 
 1. `scripts/export_kb.py` đọc `src/content/` của Portfolio Website, ghi ra `kb/source/`. Phần bổ sung viết tay nằm ở `kb/source/extra/`.
 2. `scripts/build_index.py` chia đoạn, tính vector, ghi `kb/build/`. Gặp từ cấm hoặc mẫu số điện thoại thì dừng.
-3. Lúc chạy, `retrieval/` xếp hạng bằng BM25 và vector (model2vec `potion-base-8M`, giấy phép MIT, nằm sẵn trong `models/`), gộp bằng Reciprocal Rank Fusion. Điểm thấp thì trả câu fallback.
+3. Lúc chạy, `retrieval/relevance.py` loại câu không liên quan tới Huy, công việc, kỹ năng, dự án, học vấn hay liên hệ. Phần còn lại được xếp hạng bằng BM25 và vector (model2vec `potion-base-8M`, giấy phép MIT, nằm sẵn trong `models/`), gộp bằng Reciprocal Rank Fusion. Điểm thấp thì trả câu fallback.
 
 ## Quét từ cấm
 
@@ -86,7 +86,7 @@ Làm sau khi repo này đã có trên GitHub (kèm thư mục `models/`). Thay `
    curl -X POST https://<user>.pythonanywhere.com/api/ask -H "Content-Type: application/json" -d '{"q": "Has he used Power BI?"}'
    ```
 
-7. Ở Portfolio Website, đặt `PUBLIC_ASSISTANT_URL=https://<user>.pythonanywhere.com` (GitHub: **Settings → Secrets and variables → Actions → Variables**), rồi chạy lại workflow deploy.
+7. Ở Portfolio Website, đặt `PUBLIC_ASSISTANT_URL=https://<user>.pythonanywhere.com` (GitHub: **Settings → Secrets and variables → Actions → Secrets**), rồi chạy lại workflow deploy.
 
 **Gia hạn mỗi tháng.** Web app miễn phí hết hạn sau 1 tháng. Đặt lịch nhắc vào trang **Web** để gia hạn. Khi hết hạn, widget báo "offline" và hiện email.
 
