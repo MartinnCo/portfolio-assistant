@@ -26,5 +26,5 @@ Built with Claude as a pair-builder, in seven phases with a human check after ea
 3 pages, 47 visuals and 28 DAX measures.
 Every measure matches the generator’s benchmarks.
 Each page loads in under 0.8 s in Power BI Desktop, and every DAX query runs in under 100 ms.
-What the dashboard shows, 2025 → 2026: net revenue (+13.2%) $1.60M → $1.81M, gross margin 22.2%, orders 10,000, average order value $375, on-time delivery 87.2%.
+What the dashboard shows, 2025 → 2026: Net revenue (+13.2%): $1.60M → $1.81M; Gross margin: 22.2%; Orders: 10,000; Average order value: $375; On-time delivery: 87.2%.
 All figures come from synthetic data generated for this project. They are not real business results.

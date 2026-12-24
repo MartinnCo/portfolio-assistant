@@ -19,7 +19,7 @@ Yes. He built Power BI dashboards for buyers, operations analysts and a site man
 Yes. He works on a lakehouse with Kafka, Debezium, Airflow, Apache Iceberg and PostgreSQL. He built an end-to-end Azure pipeline on his own, and he wrote Python pipelines that extract, clean and load procurement data.
 
 ## Does Huy have machine learning experience?
-Yes. At SDI he built a self-initiated daily spend forecasting model that compared XGBoost, Random Forest, Gaussian Process, ARIMA and LSTM, GRU and RNN models, with XGBoost giving the best results. Two projects in progress use LightGBM for urban growth prediction and Monte Carlo simulation for portfolio risk.
+Yes. At SDI he built a self-initiated daily spend forecasting model that compared XGBoost, Random Forest, Gaussian Process, ARIMA and LSTM, GRU and RNN models, with XGBoost giving the best results. His Portfolio Risk Lab compares four Value at Risk methods, including Monte Carlo simulation with 100,000 paths, and backtests each on 2,479 days of market data. His Hanoi GeoLakehouse project, still in progress, uses LightGBM to predict urban growth.
 
 ## Does Huy have GIS experience?
 GIS is the direction he is moving in. His Hanoi GeoLakehouse project, in progress, combines open satellite and map data on an H3 hexagon grid to predict urban growth. His Master of Data Science will include GIS electives.

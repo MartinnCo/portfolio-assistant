@@ -61,7 +61,7 @@ def export_entry(path: Path, kind: str) -> None:
         body = "## " + rest if rest else ""
     parts.append(plain(body))
     if results := data.get("results"):
-        stats = ", ".join(f"{s['label'].lower()} {s['value']}" for s in results["stats"])
+        stats = "; ".join(f"{s['label']}: {s['value']}" for s in results["stats"])
         lines = [*results["points"], f"{results['statsTitle']} {stats}.", results["note"]]
         parts.append("## Results\n" + "\n".join(lines))
     write(f"{kind}-{path.stem}.md", data["title"], url, "\n\n".join(parts), has_page, data.get("client", ""))

@@ -123,6 +123,14 @@ questions:
   - q: "Which projects are still in progress?"
     expect:
       - "Hanoi GeoLakehouse"
+  - q: "Which VaR method passed the backtest?"
+    expect:
+      - "Portfolio Risk Lab"
+  - q: "Did he use Claude to write the risk project code?"
+    expect:
+      - "Portfolio Risk Lab"
+  - q: "How many tests does the Portfolio Risk Lab have?"
+    expect:
       - "Portfolio Risk Lab"
   - q: "Is the e-commerce dashboard based on real company data?"
     expect:
