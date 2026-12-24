@@ -1,0 +1,51 @@
+import re
+
+import build_index
+import numpy as np
+import pytest
+from eval import evaluate
+
+from retrieval.chunking import load_chunks
+from retrieval.search import BUILD, MAX_EXCERPT_CHARS, ROOT
+from retrieval.text import split_sentences
+
+SOURCE = ROOT / "kb" / "source"
+
+
+def test_build_matches_source(index):
+    assert index.chunks == load_chunks(SOURCE), "run scripts/build_index.py"
+    assert np.load(BUILD / "vectors.npy").shape[0] == len(index.chunks)
+
+
+@pytest.mark.skipif(not build_index.TERMS.is_file(), reason="banned-term list is private")
+def test_no_banned_terms_in_kb():
+    assert build_index.problems(SOURCE, build_index.load_terms(build_index.TERMS)) == []
+
+
+def test_build_blocks_terms_and_phone_numbers(tmp_path):
+    (tmp_path / "terms.txt").write_text("# note\nZebraCorp\nX9\n", "utf-8")
+    terms = build_index.load_terms(tmp_path / "terms.txt")
+    page = tmp_path / "page.md"
+    for bad in ("At zebracorp", "the X9 system", "Call +84 912 345 678", "0912345678", "(714) 555-0100"):
+        page.write_text(bad, "utf-8")
+        assert build_index.problems(tmp_path, terms), bad
+    page.write_text("10,000 orders in 2025 – 2026, max9, huy-c-36952316b", "utf-8")
+    assert build_index.problems(tmp_path, terms) == []
+
+
+def test_excerpts_keep_whole_sentences(index):
+    for chunk in index.chunks:
+        excerpt = index.excerpt(chunk["sentences"], "lakehouse data")
+        assert len(excerpt) <= MAX_EXCERPT_CHARS or excerpt in chunk["sentences"]
+        assert excerpt in " ".join(chunk["sentences"])
+        assert not re.search(r"\*\*|\]\(", excerpt)
+
+
+def test_split_sentences():
+    assert split_sentences("Loads in 0.8 s. Next one.\nA line") == ["Loads in 0.8 s.", "Next one.", "A line"]
+
+
+def test_search_quality(index):
+    result = evaluate(index)
+    assert result["hit3"] >= 0.9
+    assert len(result["answered"]) <= 1

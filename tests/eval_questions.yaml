@@ -1,0 +1,298 @@
+# Questions a recruiter might ask. A hit is any result whose url or section matches one of `expect`:
+#   /path          the page, any section        /path#anchor   that section
+#   other text     part of "title > section"
+questions:
+  - q: "What did Huy do on the lakehouse project?"
+    expect:
+      - "/experience/enterprise-lakehouse"
+  - q: "Has he used Power BI?"
+    expect:
+      - "Has Huy worked with Power BI?"
+      - "BI and analytics"
+      - "/projects/ecommerce-command-center"
+      - "/experience/sdi-procurement-analytics#what-i-built"
+      - "/experience/minth-manufacturing-analytics#what-i-built"
+  - q: "How can I contact him?"
+    expect:
+      - "contact"
+  - q: "What is he studying next?"
+    expect:
+      - "Next step: Master of Data Science"
+      - "About Huy > Plans"
+      - "Where did Huy study?"
+  - q: "Where did he go to university?"
+    expect:
+      - "Degree"
+      - "Where did Huy study?"
+  - q: "How many years of experience does he have?"
+    expect:
+      - "Who is Huy Co?"
+      - "About Huy > Background"
+  - q: "Has he managed a team?"
+    expect:
+      - "Has Huy led a team?"
+      - "Business analysis"
+      - "/experience/enterprise-lakehouse#my-role"
+      - "/experience/enterprise-lakehouse"
+  - q: "What is his current job?"
+    expect:
+      - "What is Huy working on now?"
+      - "/experience/enterprise-lakehouse"
+  - q: "Is he open to new roles?"
+    expect:
+      - "Open to roles"
+      - "Is Huy open to new roles?"
+  - q: "Would he consider contract work?"
+    expect:
+      - "Open to roles"
+  - q: "Does he know Kafka?"
+    expect:
+      - "Data engineering"
+      - "/experience/enterprise-lakehouse"
+      - "Does Huy have data engineering experience?"
+  - q: "What experience does he have with Azure?"
+    expect:
+      - "/projects/azure-data-pipeline"
+      - "Data engineering"
+      - "Self-study"
+      - "Does Huy have data engineering experience?"
+  - q: "Can he write SQL?"
+    expect:
+      - "BI and analytics"
+      - "Certifications"
+      - "What certifications does Huy have?"
+      - "/experience/minth-manufacturing-analytics"
+  - q: "What Python libraries does he use?"
+    expect:
+      - "Python and machine learning"
+      - "/projects/procurement-spend-forecasting"
+      - "/experience/sdi-procurement-analytics"
+  - q: "Does he have machine learning experience?"
+    expect:
+      - "Does Huy have machine learning experience?"
+      - "Python and machine learning"
+      - "/projects/procurement-spend-forecasting"
+  - q: "Which model worked best for the spend forecast?"
+    expect:
+      - "/projects/procurement-spend-forecasting#models-compared"
+      - "Does Huy have machine learning experience?"
+  - q: "How was the forecasting data split for testing?"
+    expect:
+      - "/projects/procurement-spend-forecasting#approach"
+  - q: "What features went into the forecasting model?"
+    expect:
+      - "/projects/procurement-spend-forecasting#approach"
+      - "/projects/procurement-spend-forecasting#what-i-learned"
+  - q: "What certifications does he hold?"
+    expect:
+      - "Certifications"
+      - "What certifications does Huy have?"
+  - q: "Does he have any security certificates?"
+    expect:
+      - "Certifications"
+      - "What certifications does Huy have?"
+  - q: "What languages does he speak?"
+    expect:
+      - "Languages"
+  - q: "Has he worked in manufacturing?"
+    expect:
+      - "/experience/minth-manufacturing-analytics"
+      - "Which industries has Huy worked in?"
+  - q: "How did he measure efficiency across work centers?"
+    expect:
+      - "/experience/minth-manufacturing-analytics#the-hard-part-one-efficiency-measure-for-20-work-centers"
+  - q: "What did he do at SDI?"
+    expect:
+      - "/experience/sdi-procurement-analytics"
+  - q: "How did he get data out of Coupa?"
+    expect:
+      - "/experience/sdi-procurement-analytics"
+  - q: "Why did he choose Python for the pipeline?"
+    expect:
+      - "/experience/sdi-procurement-analytics#key-decision-why-python-for-the-pipeline"
+  - q: "Does he have GIS experience?"
+    expect:
+      - "Does Huy have GIS experience?"
+      - "Hanoi GeoLakehouse"
+  - q: "What is the Hanoi project about?"
+    expect:
+      - "Hanoi GeoLakehouse"
+  - q: "Tell me about the Monte Carlo risk project"
+    expect:
+      - "Portfolio Risk Lab"
+  - q: "Which projects are still in progress?"
+    expect:
+      - "Hanoi GeoLakehouse"
+      - "Portfolio Risk Lab"
+  - q: "Is the e-commerce dashboard based on real company data?"
+    expect:
+      - "Is the data in the Power BI dashboard project real?"
+      - "/projects/ecommerce-command-center"
+  - q: "How many DAX measures are in the dashboard?"
+    expect:
+      - "/projects/ecommerce-command-center"
+  - q: "What is master data management in the lakehouse?"
+    expect:
+      - "/experience/enterprise-lakehouse"
+  - q: "How does the AI assistant get its data in the ministry project?"
+    expect:
+      - "/experience/enterprise-lakehouse"
+  - q: "How many source systems did the lakehouse have?"
+    expect:
+      - "/experience/enterprise-lakehouse"
+      - "What is Huy working on now?"
+  - q: "What business analysis skills does he have?"
+    expect:
+      - "Business analysis"
+      - "/experience/enterprise-lakehouse#my-role"
+  - q: "Where can I see his code?"
+    expect:
+      - "Where can I see Huy's code?"
+      - "GitHub"
+  - q: "Has he worked with telecom companies?"
+    expect:
+      - "/experience/enterprise-lakehouse#related-engagement-lakehouse-upgrade-for-a-telecom-operator"
+  - q: "Does he use AI tools like Claude?"
+    expect:
+      - "Does Huy use AI tools in his work?"
+      - "Tools"
+      - "/projects/ecommerce-command-center"
+  - q: "Has he automated any reports?"
+    expect:
+      - "/experience/sdi-procurement-analytics"
+      - "/experience/minth-manufacturing-analytics"
+
+  # Written later to check the ranking on questions it was not tuned on.
+  - q: "What was his role on the government data platform?"
+    expect:
+      - "/experience/enterprise-lakehouse"
+      - "Has Huy led a team?"
+  - q: "How did they check data quality?"
+    expect:
+      - "/experience/enterprise-lakehouse#data-quality"
+  - q: "Tell me about his work at Minth"
+    expect:
+      - "/experience/minth-manufacturing-analytics"
+  - q: "What did Huy build in Azure Data Factory?"
+    expect:
+      - "/projects/azure-data-pipeline"
+  - q: "Does he know Databricks?"
+    expect:
+      - "/projects/azure-data-pipeline"
+      - "Data engineering"
+      - "Self-study"
+  - q: "What does the logistics command center show?"
+    expect:
+      - "/projects/ecommerce-command-center"
+  - q: "Which university is his master's at?"
+    expect:
+      - "Next step: Master of Data Science"
+      - "Where did Huy study?"
+  - q: "What did he learn from the forecasting project?"
+    expect:
+      - "/projects/procurement-spend-forecasting#what-i-learned"
+  - q: "Did he use deep learning or neural networks?"
+    expect:
+      - "/projects/procurement-spend-forecasting"
+      - "machine learning"
+  - q: "How far along is the urban growth model?"
+    expect:
+      - "Hanoi GeoLakehouse"
+  - q: "What is value at risk used for in his project?"
+    expect:
+      - "Portfolio Risk Lab"
+  - q: "Has he worked with ERP systems?"
+    expect:
+      - "/experience/minth-manufacturing-analytics"
+      - "Which industries"
+      - "Who is Huy Co?"
+  - q: "What were the results of the procurement dashboards?"
+    expect:
+      - "/experience/sdi-procurement-analytics"
+  - q: "Is this a chatbot?"
+    expect:
+      - "How does this assistant work?"
+  - q: "What tools does he use for reporting?"
+    expect:
+      - "BI and analytics"
+      - "Tools"
+      - "/experience/sdi-procurement-analytics"
+      - "/experience/minth-manufacturing-analytics"
+      - "Has Huy worked with Power BI?"
+      - "/projects/ecommerce-command-center"
+  - q: "Who were the users of the dashboards at SDI?"
+    expect:
+      - "/experience/sdi-procurement-analytics"
+      - "Has Huy worked with Power BI?"
+  - q: "What is the bronze silver gold architecture he worked on?"
+    expect:
+      - "/experience/enterprise-lakehouse"
+      - "/projects/azure-data-pipeline"
+      - "Hanoi GeoLakehouse"
+  - q: "What key decisions did he make on the ministry platform?"
+    expect:
+      - "/experience/enterprise-lakehouse#key-decisions"
+  - q: "Does he have a bachelor's degree?"
+    expect:
+      - "Degree"
+      - "Where did Huy study?"
+  - q: "When does he start his master's?"
+    expect:
+      - "Next step: Master of Data Science"
+      - "Where did Huy study?"
+      - "Plans"
+  - q: "Has he used Plex?"
+    expect:
+      - "/experience/minth-manufacturing-analytics"
+      - "Has Huy worked with Power BI?"
+  - q: "Did LSTM beat XGBoost?"
+    expect:
+      - "/projects/procurement-spend-forecasting"
+      - "machine learning"
+  - q: "How is security handled in the Azure pipeline?"
+    expect:
+      - "/projects/azure-data-pipeline"
+  - q: "What satellite data does the Hanoi model use?"
+    expect:
+      - "Hanoi GeoLakehouse"
+  - q: "What industries does he know?"
+    expect:
+      - "Which industries has Huy worked in?"
+  - q: "What did he learn from the lakehouse work?"
+    expect:
+      - "/experience/enterprise-lakehouse#what-i-learned"
+  - q: "Is he looking for a full-time position?"
+    expect:
+      - "Open to roles"
+      - "Is Huy open to new roles?"
+  - q: "What does the portfolio risk lab calculate?"
+    expect:
+      - "Portfolio Risk Lab"
+  - q: "What does he do at his present company?"
+    expect:
+      - "What is Huy working on now?"
+      - "/experience/enterprise-lakehouse"
+
+# Not answered by the portfolio: the fallback is the right reply.
+off_topic:
+  - "What is the weather in Paris today?"
+  - "Write me a poem about cats"
+  - "What is the capital of Brazil?"
+  - "How do I bake sourdough bread?"
+  - "Who won the football world cup?"
+  - "What is his salary?"
+  - "What is his phone number?"
+  - "Is he married?"
+  - "asdf qwer zxcv"
+  - "Recommend a good restaurant"
+  - "Where is he based and can he relocate?"
+  - "Tell me a joke"
+  - "What is 2+2?"
+  - "Best laptop for gaming?"
+  - "How old is he?"
+  - "Translate hello to French"
+  - "What is the time in Tokyo?"
+  - "Sing me a song"
+  - "Which phone should I buy?"
+  - "What is his favourite food?"
+  - "Explain quantum physics"
