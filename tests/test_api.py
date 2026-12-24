@@ -17,7 +17,8 @@ def test_answers_have_excerpt_and_link(client):
     assert body["fallback"] is False
     assert 1 <= len(body["answers"]) <= 3
     for answer in body["answers"]:
-        assert set(answer) == {"title", "section", "url", "excerpt"}
+        assert set(answer) == {"title", "section", "url", "excerpt", "matches"}
+        assert all(word in answer["excerpt"] for word in answer["matches"])
         assert answer["url"].startswith(SITE + "/")
         assert answer["excerpt"]
 

@@ -8,7 +8,7 @@ import numpy as np
 from model2vec import StaticModel
 from rank_bm25 import BM25Okapi
 
-from .text import expand, tokenize
+from .text import WORD, expand, tokenize
 
 ROOT = Path(__file__).resolve().parent.parent
 BUILD = ROOT / "kb" / "build"
@@ -21,6 +21,8 @@ EXCERPT_SENTENCES = 3
 MAX_EXCERPT_CHARS = 600
 # "What did he do at ..." wants the work itself, not the takeaways.
 BROAD = re.compile(r"\b(what (did|does|has) .+ (do|done|build|built)|tell me about)\b", re.I)
+MENTIONS_HUY = re.compile(r"\b(he|him|his|huy|you|your)\b", re.I)
+ABOUT_VISITOR = re.compile(r"\b(i|my)\b", re.I)
 SUMMARY_SECTIONS = {"Overview", "My role", "What I built"}
 SUMMARY_WEIGHT = 1.3
 
@@ -48,7 +50,9 @@ def encode(model: StaticModel, texts: list[str]) -> np.ndarray:
 
 
 class Index:
-    # Best cosine below LOW is off topic; between LOW and HIGH a rare shared word is needed too.
+    # Best cosine below LOW is off topic. Between LOW and HIGH a question about Huy needs
+    # one word from the site; any other needs a word from a page or section heading and must not
+    # be about the visitor, so "Which phone should I buy?" gets the fallback.
     LOW = 0.30
     HIGH = 0.45
 
@@ -57,6 +61,7 @@ class Index:
         self.vectors = np.load(build / "vectors.npy")
         self.model = load_model()
         self.summary = np.array([c["section"] in SUMMARY_SECTIONS for c in self.chunks])
+        self.heading_words = {t for c in self.chunks for t in tokenize(heading(c))}
         self.bm25 = BM25Okapi([keyword_tokens(c) for c in self.chunks])
 
     def rank(self, question: str) -> tuple[list[int], float, float]:
@@ -75,8 +80,12 @@ class Index:
         return [int(i) for i in order], float(cosine.max()), float(keyword.max())
 
     def is_confident(self, question: str, cosine: float) -> bool:
-        known = [t for t in expand(tokenize(question)) if t in self.bm25.idf and not t.isdigit()]
-        return cosine >= self.HIGH or (cosine >= self.LOW and bool(known))
+        if cosine >= self.HIGH or cosine < self.LOW:
+            return cosine >= self.HIGH
+        words = {t for t in expand(tokenize(question)) if not t.isdigit()}
+        if MENTIONS_HUY.search(question):
+            return bool(words & self.bm25.idf.keys())
+        return bool(words & self.heading_words) and not ABOUT_VISITOR.search(question)
 
     def search(self, question: str, limit: int = 3) -> list[dict]:
         order, cosine, _ = self.rank(question)
@@ -94,11 +103,15 @@ class Index:
         return results
 
     def answer(self, chunk: dict, question: str) -> dict:
+        excerpt = self.excerpt(chunk["sentences"], question)
+        asked = set(expand(tokenize(question)))
         return {
             "title": chunk["title"],
             "section": chunk["section"],
             "url": chunk["url"],
-            "excerpt": self.excerpt(chunk["sentences"], question),
+            "excerpt": excerpt,
+            # Words of the excerpt that match the question, for the page to highlight.
+            "matches": sorted({w for w in re.findall(WORD, excerpt) if set(tokenize(w)) & asked}),
         }
 
     def excerpt(self, sentences: list[str], question: str) -> str:

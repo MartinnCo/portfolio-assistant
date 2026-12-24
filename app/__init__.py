@@ -80,8 +80,6 @@ def create_app(index: Index | None = None, limiter: RateLimiter | None = None) -
             answers = [FALLBACK]
         for answer in answers:
             answer["url"] = SITE + answer["url"]
-        return jsonify(
-            answers=answers, suggestions=SUGGESTIONS if fallback else [], fallback=fallback
-        )
+        return jsonify(answers=answers, suggestions=SUGGESTIONS, fallback=fallback)
 
     return app

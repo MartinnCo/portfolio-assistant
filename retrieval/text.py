@@ -9,6 +9,8 @@ STOPWORDS = frozenset(
     you your huy huy's""".split()
 )
 
+WORD = r"[A-Za-z0-9]+(?:[+#]+)?"
+
 # Extra query words, so everyday wording finds the terms used on the site.
 SYNONYMS = {
     "dashboard": ("power", "bi"),
@@ -52,7 +54,7 @@ def stem(word: str) -> str:
 
 
 def tokenize(text: str) -> list[str]:
-    words = re.findall(r"[a-z0-9]+(?:[+#]+)?", text.lower().replace("’", "'"))
+    words = re.findall(WORD, text.lower().replace("’", "'"))
     return [stem(w) for w in words if w not in STOPWORDS]
 
 

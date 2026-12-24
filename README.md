@@ -8,6 +8,12 @@ Backend cho ô "Ask about my work" trên https://martinnco.github.io. Nhận câ
 2. `scripts/build_index.py` chia đoạn, tính vector, ghi `kb/build/`. Gặp từ cấm hoặc mẫu số điện thoại thì dừng.
 3. Lúc chạy, `retrieval/` xếp hạng bằng BM25 và vector (model2vec `potion-base-8M`, giấy phép MIT, nằm sẵn trong `models/`), gộp bằng Reciprocal Rank Fusion. Điểm thấp thì trả câu fallback.
 
+## Quét từ cấm
+
+`python scripts/scan_terms.py` quét mọi file git theo dõi, chạy trước mỗi commit. `build_index.py` quét riêng `kb/source/`.
+
+Chỉ một ngoại lệ: `models/**/tokenizer.json`. Đây là từ điển công khai của model (29.528 mục, bên thứ ba soạn) nên có chứa từ thông thường trùng danh sách. Mọi file khác, kể cả file khác trong `models/`, vẫn bị quét.
+
 ## Chạy ở máy
 
 ```powershell
@@ -32,7 +38,7 @@ Portfolio Website phải nằm cạnh thư mục này (hoặc dùng `--site`, `-
 
 ## API
 
-`POST /api/ask` với `{"q": "..."}` (JSON, tối đa 300 ký tự), trả `{"answers": [{"title", "section", "url", "excerpt"}], "suggestions": [], "fallback": false}`. `GET /health` để kiểm tra server.
+`POST /api/ask` với `{"q": "..."}` (JSON, tối đa 300 ký tự), trả `{"answers": [{"title", "section", "url", "excerpt", "matches"}], "suggestions": [...], "fallback": false}`. `GET /health` để kiểm tra server.
 
 Giới hạn 10 câu mỗi phút và 100 câu mỗi ngày cho mỗi địa chỉ, chỉ đếm trong bộ nhớ.
 

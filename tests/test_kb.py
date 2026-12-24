@@ -4,6 +4,7 @@ import build_index
 import numpy as np
 import pytest
 from eval import evaluate
+from scan_terms import scan
 
 from retrieval.chunking import load_chunks
 from retrieval.search import BUILD, MAX_EXCERPT_CHARS, ROOT
@@ -48,4 +49,23 @@ def test_split_sentences():
 def test_search_quality(index):
     result = evaluate(index)
     assert result["hit3"] >= 0.9
-    assert len(result["answered"]) <= 1
+    assert result["answered"] == []
+
+
+def test_scan_exempts_only_the_tokenizer(tmp_path):
+    term = [re.compile("zebra", re.I)]
+    exempt = ["models/potion/tokenizer.json"]
+    scanned = [
+        "models/potion/config.json",
+        "models/potion/README.md",
+        "models/potion/tokenizer.json.bak",
+        "models/tokenizer.json/notes.md",
+        "tokenizer.json",
+        "kb/tokenizer.json",
+        "kb/models/potion/tokenizer.json",
+    ]
+    for name in exempt + scanned:
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("Zebra", "utf-8")
+    assert scan(tmp_path, exempt + scanned, term) == [f"{n}: banned term #1" for n in scanned]

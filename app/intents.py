@@ -11,6 +11,9 @@ SUGGESTIONS = [
     "Has he used Power BI?",
     "What is he studying next?",
     "How can I contact him?",
+    "What certifications does he hold?",
+    "What did he do at SDI?",
+    "Does he have machine learning experience?",
 ]
 
 FALLBACK = {
