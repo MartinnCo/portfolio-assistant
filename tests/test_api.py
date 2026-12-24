@@ -24,8 +24,10 @@ def test_answers_have_excerpt_and_link(client):
 
 
 def test_fallback(client):
-    body = ask(client, "How do I bake sourdough bread?").get_json()
+    for _ in range(2):
+        body = ask(client, "How do I bake sourdough bread?").get_json()
     assert body["fallback"] is True
+    assert body["answers"][0]["url"] == SITE + "/#contact"
     assert body["suggestions"]
     assert "couldn't find" in body["answers"][0]["excerpt"]
 

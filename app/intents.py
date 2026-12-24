@@ -62,5 +62,5 @@ def match_intent(question: str) -> list[dict] | None:
     text = re.sub(r"\s+", " ", question.lower().replace("’", "'")).strip(" ?!.,")
     for pattern, answer in _INTENTS:
         if re.fullmatch(pattern, text):
-            return [dict(answer)]
+            return [answer]
     return None

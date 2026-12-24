@@ -78,8 +78,8 @@ def create_app(index: Index | None = None, limiter: RateLimiter | None = None) -
         fallback = not answers
         if fallback:
             answers = [FALLBACK]
-        for answer in answers:
-            answer["url"] = SITE + answer["url"]
+        # Copies: the fixed replies are shared between requests.
+        answers = [{"matches": [], **a, "url": SITE + a["url"]} for a in answers]
         return jsonify(answers=answers, suggestions=SUGGESTIONS, fallback=fallback)
 
     return app
