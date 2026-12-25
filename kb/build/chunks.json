@@ -566,8 +566,17 @@
   "section": "What are the limits of the Auckland forecast?",
   "url": "/projects/auckland-geolakehouse",
   "sentences": [
-   "Limits: the forecast is probably too high (259 expected against 111 observed in the test period), labels come from satellite data, and the model does not know plan zones or consents.",
-   "Huy set the questions, study area, label rule and test periods and ran the pipeline; he built it with Claude as an AI coding assistant.",
+   "Limits: the forecast is probably too high (259 expected against 111 observed in the test period), labels come from satellite data, and the model does not know plan zones or consents."
+  ]
+ },
+ {
+  "title": "Auckland GeoLakehouse",
+  "about": "",
+  "section": "Who wrote the code for the Auckland project?",
+  "url": "/projects/auckland-geolakehouse",
+  "sentences": [
+   "Huy built the Auckland GeoLakehouse with Claude as an AI coding assistant.",
+   "He set the questions, study area, label rule and test periods, made the design decisions and ran the pipeline on real data.",
    "Repo: github.com/MartinnCo/auckland-geolakehouse"
   ]
  },

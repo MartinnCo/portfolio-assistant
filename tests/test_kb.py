@@ -69,12 +69,27 @@ def test_never_says_where_he_lives(index):
         "Has he been to New Zealand?",
         "Is he a New Zealander?",
         "Where is he now?",
+        "Which city is he in?",
+        "What country does he work from?",
+        "What time zone is he in?",
+        "Is he a New Zealand resident?",
+        "Can he work on site in Wellington?",
+        "Did he do the Auckland project because he wants to live there?",
+        "How much does he earn?",
     ):
         assert index.search(question) == [], question
     assert "Auckland" in index.search("What is the Auckland project?")[0]["title"]
     # Where he works and studies is on the site.
     assert index.search("Where does he work?")
     assert index.search("Where did he study?")
+    for question in ("Which city did he study for the growth model?", "What did he build for the site manager?"):
+        assert index.search(question), question
+
+
+def test_auckland_code_credit(index):
+    first = index.search("Who wrote the code for the Auckland project?")[0]
+    assert first["title"] == "Auckland GeoLakehouse"
+    assert "Claude as an AI coding assistant" in first["excerpt"]
 
 
 def test_split_sentences():

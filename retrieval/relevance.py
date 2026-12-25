@@ -22,7 +22,12 @@ PRIVATE = re.compile(
     r"|\b(been to|visit(ed)?|work(ed)? in|stud(y|ied) in) (new zealand|nz|auckland|hamilton)\b|\bnew zealander\b"
     r"|\bwhere (will|would) (he|huy|you) (be|go|end up)\b"
     r"|\b(new zealand|nz|auckland|hanoi|vietnam)[- ]based\b|\bhis (home|hometown|city|country)\b"
-    r"|^\s*where(?: is|'s| are) (he|huy|you)( now| currently| today)?\s*\??\s*$",
+    r"|^\s*where(?: is|'s| are) (he|huy|you)( now| currently| today)?\s*\??\s*$"
+    r"|\b(what|which) (city|town|country|time ?zone) (is|are|does|do) (he|huy|you)\b"
+    r"|\b(he|huy|you)\b.*\b(resident|citizen(ship)?|immigra\w+)\b"
+    r"|\b(he|huy|you)\b.*\b(wants?|plans?|planning|hop(es?|ing)|intends?|going|like) to (live|stay|remain)\b"
+    r"|\b(can|could|will|would|does|do|is|are)\b.*\b(he|huy|you)\b.*\b(on[- ]?site|in person)\b"
+    r"|\bhow much (does|do|did|is|are|would|will) (he|huy|you) (earn|make|charge|cost|paid|get paid)\b",
     re.I,
 )
 FAVOUR = re.compile(r"\bfor me\b", re.I)

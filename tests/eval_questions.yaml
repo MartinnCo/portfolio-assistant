@@ -117,6 +117,9 @@ questions:
     expect:
       - "Does Huy have GIS experience?"
       - "Auckland GeoLakehouse"
+  - q: "Who wrote the code for the Auckland project?"
+    expect:
+      - "Who wrote the code for the Auckland project?"
   - q: "What is the Auckland project about?"
     expect:
       - "Auckland GeoLakehouse"
