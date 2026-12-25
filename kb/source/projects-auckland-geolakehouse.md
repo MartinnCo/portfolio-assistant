@@ -34,12 +34,12 @@ I set the questions, the study area, the label rule and the test periods, made t
 
 ## What comes next
 
-Running the same pipeline on Spark, Sedona and Trino, and a transfer test in Hamilton, New Zealand.
+Running the same pipeline on Spark, Sedona and Trino, and a transfer test in another city.
 
 ## Results
 LightGBM found 58% of the new urban cells in its top 555, against 39% for a logistic regression and 31% for a simple rule. It was tested on 2020 to 2023, a period it had not seen.
 Of 367 cells that became urban between 2017 and 2023, 150 are mainly in residential zones and 93 mainly in rural zones.
 44% of the new urban cells have at least a tenth of their area in a flood plain, against 35% of all land cells.
 Only 13% of the new urban cells are within 2 km of a railway station, against 39% of the cells that were already urban in 2017.
-Key numbers, test period 2020 to 2023: Average precision, LightGBM (logistic 0.122): 0.277; New urban cells found in the top 555: 58%; H3 cells, resolution 9: ~40,600; Forecast cells to 2035 in mainly rural zones: 231 of 520.
+Key numbers (accuracy measured on 2020 to 2023): Average precision, LightGBM (logistic 0.122): 0.277; New urban cells found in the top 555: 58%; H3 cells, resolution 9: ~40,600; Forecast cells to 2035 in mainly rural zones: 231 of 520.
 The forecast is probably too high: in the test period the model expected 259 new urban cells and 111 were observed. Use the map to compare places, not to count cells. Labels come from satellite land cover, not surveys, and the model does not know plan zones, consents or infrastructure.
