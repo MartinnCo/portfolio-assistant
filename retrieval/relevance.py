@@ -11,7 +11,11 @@ ABOUT_VISITOR = re.compile(r"\b(i|my)\b", re.I)
 # Never published; the fallback gives his email instead.
 PRIVATE = re.compile(
     r"\bphone number\b|\b(his|huy'?s|your) (phone|mobile|address)\b|\bsalary\b|\bhow old\b|\bmarried\b|\bgirlfriend\b"
-    r"|\bwhere\b.*\b(live|lives|living|based|from)\s*\??\s*$",
+    r"|\bwhere\b.*\b(live|lives|living|based|from)\s*\??\s*$"
+    # Where he is now: "Does he live in ...?", "Is he in ...?", "Where is he?"
+    r"|\b(he|huy|you) (still |now |currently )?(live|lives|living|based|located|reside|from)\b"
+    r"|^\s*(is|are) (he|huy|you) (still |now |currently )?in (?!an? |the (team|office))"
+    r"|^\s*where(?: is|'s| are) (he|huy|you)( now| currently| today)?\s*\??\s*$",
     re.I,
 )
 FAVOUR = re.compile(r"\bfor me\b", re.I)

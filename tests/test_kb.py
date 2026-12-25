@@ -55,6 +55,21 @@ def test_everyday_questions_answer_first(index):
     assert "SDI" in index.search("What did he do at SDI?")[0]["title"]
 
 
+def test_never_says_where_he_lives(index):
+    for question in (
+        "Where is he from?",
+        "Where does Martin live?",
+        "Where is Huy based?",
+        "Is he in New Zealand?",
+        "Does he live in Hanoi?",
+        "Where is he now?",
+    ):
+        assert index.search(question) == [], question
+    # Where he works and studies is on the site.
+    assert index.search("Where does he work?")
+    assert index.search("Where did he study?")
+
+
 def test_split_sentences():
     assert split_sentences("Loads in 0.8 s. Next one.\nA line") == ["Loads in 0.8 s.", "Next one.", "A line"]
 

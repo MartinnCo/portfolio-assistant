@@ -88,9 +88,9 @@ class Index:
         return cosine >= self.HIGH or (cosine >= self.LOW and bool(known))
 
     def search(self, question: str, limit: int = 3) -> list[dict]:
+        question = as_huy(question)
         if about_someone_else(question) or PRIVATE.search(question):
             return []
-        question = as_huy(question)
         if named := named_sections(question):
             return [self.answer(self.by_section[key], question) for key in named[:limit]]
         if not is_related(question, self.site_words, self.titles):
