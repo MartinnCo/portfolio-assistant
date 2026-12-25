@@ -18,7 +18,7 @@ PRIVATE = re.compile(
     # Where he might go. A place followed by "project" is the Auckland project, not a plan.
     r"|\b(he|his|huy|you|your)\b.*\b(mov(e|es|ing)|relocat\w+|e?migrat\w+|settl(e|es|ing)|visa|residency|nationality)\b"
     r"|\b(will|would|can|could|does|is|are|do|plans?|planning|wants?|going|why)\b.*\b(he|huy|you)\b.*\b(in|to|for|near)\b.*"
-    r"\b(new zealand|nz|auckland|hamilton|hanoi|vietnam)\b(?! (urban |growth )?(project|geolakehouse|lakehouse|model|forecast|map|data))"
+    r"\b(new zealand|nz|auckland|hamilton|wellington|christchurch|hanoi|vietnam|australia|sydney|melbourne)\b(?! (urban |growth )?(project|geolakehouse|lakehouse|model|forecast|map|data))"
     r"|\b(been to|visit(ed)?|work(ed)? in|stud(y|ied) in) (new zealand|nz|auckland|hamilton)\b|\bnew zealander\b"
     r"|\bwhere (will|would) (he|huy|you) (be|go|end up)\b"
     r"|\b(new zealand|nz|auckland|hanoi|vietnam)[- ]based\b|\bhis (home|hometown|city|country)\b"
@@ -26,8 +26,9 @@ PRIVATE = re.compile(
     r"|\b(what|which) (city|town|country|time ?zone) (is|are|does|do) (he|huy|you)\b"
     r"|\b(he|huy|you)\b.*\b(resident|citizen(ship)?|immigra\w+)\b"
     r"|\b(he|huy|you)\b.*\b(wants?|plans?|planning|hop(es?|ing)|intends?|going|like) to (live|stay|remain)\b"
-    r"|\b(can|could|will|would|does|do|is|are)\b.*\b(he|huy|you)\b.*\b(on[- ]?site|in person)\b"
-    r"|\bhow much (does|do|did|is|are|would|will) (he|huy|you) (earn|make|charge|cost|paid|get paid)\b",
+    r"|\b(can|could|will|would|does|do|is|are)\b.*\b(he|huy|you)\b.*\b(on[- ]?site|in person)\b(?! at (sdi|minth|viettel))"
+    r"|\bhow much (does|do|did|is|are|would|will) (he|huy|you) (earn|make|charge|cost|paid|get paid)\b"
+    r"|\b(his|huy'?s|your) (hourly|daily|day) rate\b|\bsponsor(ship|ed|ing)?\b",
     re.I,
 )
 FAVOUR = re.compile(r"\bfor me\b", re.I)
