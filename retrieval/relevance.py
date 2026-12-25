@@ -19,7 +19,7 @@ TOPICS = frozenset(
     tokenize(
         """experience work job career role responsibility employer client industry team
         skill tool stack technology dashboard report kpi analysis analytics sql python bi
-        pipeline database model forecasting gis
+        pipeline database lakehouse warehouse model forecasting gis
         project portfolio repository code progress
         education degree university certification certificate language
         contact email linkedin github hire

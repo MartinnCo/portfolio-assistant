@@ -15,7 +15,9 @@ ROOT = Path(__file__).resolve().parent.parent
 BUILD = ROOT / "kb" / "build"
 MODEL = ROOT / "models" / "potion-base-8M"
 
-RRF_K = 60
+# Low, because there are only about a hundred chunks; exact words count more than closeness.
+RRF_K = 10
+KEYWORD_WEIGHT = 1.5
 # Extra times the title, employer and section count in the keyword search.
 HEADING_WEIGHT = 2
 EXCERPT_SENTENCES = 3
@@ -69,11 +71,11 @@ class Index:
         cosine = self.vectors @ encode(self.model, [question])[0]
         keyword = np.asarray(self.bm25.get_scores(expand(tokenize(question))))
         fused = np.zeros(len(self.chunks))
-        for scores in (cosine, keyword):
+        for scores, weight in ((cosine, 1), (keyword, KEYWORD_WEIGHT)):
             order = np.argsort(-scores, kind="stable")
             for place, i in enumerate(order):
                 if scores[i] > 0:
-                    fused[i] += 1 / (RRF_K + place + 1)
+                    fused[i] += weight / (RRF_K + place + 1)
         if BROAD.search(question):
             fused[self.summary] *= SUMMARY_WEIGHT
         order = np.argsort(-fused, kind="stable")

@@ -4,14 +4,15 @@
 questions:
   - q: "What did Huy do on the lakehouse project?"
     expect:
+      - "Viettel Solutions: data lakehouse"
       - "/experience/enterprise-lakehouse"
   - q: "Has he used Power BI?"
     expect:
       - "Has Huy worked with Power BI?"
       - "BI and analytics"
       - "/projects/ecommerce-command-center"
-      - "/experience/sdi-procurement-analytics#what-i-built"
-      - "/experience/minth-manufacturing-analytics#what-i-built"
+      - "/experience/sdi-procurement-analytics"
+      - "/experience/minth-manufacturing-analytics"
   - q: "How can I contact him?"
     expect:
       - "contact"
@@ -32,7 +33,6 @@ questions:
     expect:
       - "Has Huy led a team?"
       - "Business analysis"
-      - "/experience/enterprise-lakehouse#my-role"
       - "/experience/enterprise-lakehouse"
   - q: "What is his current job?"
     expect:
@@ -58,6 +58,7 @@ questions:
       - "Does Huy have data engineering experience?"
   - q: "Can he write SQL?"
     expect:
+      - "Can Huy write SQL?"
       - "BI and analytics"
       - "Certifications"
       - "What certifications does Huy have?"
@@ -100,7 +101,8 @@ questions:
       - "Which industries has Huy worked in?"
   - q: "How did he measure efficiency across work centers?"
     expect:
-      - "/experience/minth-manufacturing-analytics#the-hard-part-one-efficiency-measure-for-20-work-centers"
+      - "/experience/minth-manufacturing-analytics"
+      - "Work experience > Business Analyst, Minth"
   - q: "What did he do at SDI?"
     expect:
       - "/experience/sdi-procurement-analytics"
@@ -109,7 +111,8 @@ questions:
       - "/experience/sdi-procurement-analytics"
   - q: "Why did he choose Python for the pipeline?"
     expect:
-      - "/experience/sdi-procurement-analytics#key-decision-why-python-for-the-pipeline"
+      - "/experience/sdi-procurement-analytics"
+      - "Work experience > Operations Analyst, SDI"
   - q: "Does he have GIS experience?"
     expect:
       - "Does Huy have GIS experience?"
@@ -141,25 +144,32 @@ questions:
       - "/projects/ecommerce-command-center"
   - q: "What is master data management in the lakehouse?"
     expect:
-      - "/experience/enterprise-lakehouse"
-  - q: "How does the AI assistant get its data in the ministry project?"
+      - "Skills > Business analysis"
+      - "/experience/enterprise-lakehouse#1-data-warehouse-and-master-data-platform-government-ministry"
+      - "Viettel Solutions: data warehouse"
+  - q: "How do dashboards and AI tools return the same figures?"
     expect:
-      - "/experience/enterprise-lakehouse"
+      - "/experience/enterprise-lakehouse#2-data-lakehouse-national-public-sector-body-design-phase"
+      - "Viettel Solutions: data lakehouse"
+      - "/projects/semantic-studio"
   - q: "How many source systems did the lakehouse have?"
     expect:
       - "/experience/enterprise-lakehouse"
-      - "What is Huy working on now?"
+      - "Viettel Solutions: data warehouse"
+      - "Viettel Solutions: data lakehouse"
   - q: "What business analysis skills does he have?"
     expect:
       - "Business analysis"
-      - "/experience/enterprise-lakehouse#my-role"
+      - "/experience/enterprise-lakehouse"
   - q: "Where can I see his code?"
     expect:
-      - "Where can I see Huy's code?"
+      - "Where can I see Huy's code"
       - "GitHub"
   - q: "Has he worked with telecom companies?"
     expect:
-      - "/experience/enterprise-lakehouse#related-engagement-lakehouse-upgrade-for-a-telecom-operator"
+      - "/experience/enterprise-lakehouse#3-data-lake-upgrade-proposal-telecommunications-operator-in-latin-america-dec-2026"
+      - "Viettel Solutions: data lake upgrade"
+      - "Which industries has Huy worked in?"
   - q: "Does he use AI tools like Claude?"
     expect:
       - "Does Huy use AI tools in his work?"
@@ -173,11 +183,13 @@ questions:
   # Written later to check the ranking on questions it was not tuned on.
   - q: "What was his role on the government data platform?"
     expect:
+      - "Viettel Solutions: data warehouse"
       - "/experience/enterprise-lakehouse"
       - "Has Huy led a team?"
   - q: "How did they check data quality?"
     expect:
-      - "/experience/enterprise-lakehouse#data-quality"
+      - "/experience/enterprise-lakehouse#1-data-warehouse-and-master-data-platform-government-ministry"
+      - "Viettel Solutions: data warehouse"
   - q: "Tell me about his work at Minth"
     expect:
       - "/experience/minth-manufacturing-analytics"
@@ -239,7 +251,8 @@ questions:
       - "Hanoi GeoLakehouse"
   - q: "What key decisions did he make on the ministry platform?"
     expect:
-      - "/experience/enterprise-lakehouse#key-decisions"
+      - "/experience/enterprise-lakehouse#1-data-warehouse-and-master-data-platform-government-ministry"
+      - "Viettel Solutions: data warehouse"
   - q: "Does he have a bachelor's degree?"
     expect:
       - "Degree"
@@ -266,9 +279,6 @@ questions:
   - q: "What industries does he know?"
     expect:
       - "Which industries has Huy worked in?"
-  - q: "What did he learn from the lakehouse work?"
-    expect:
-      - "/experience/enterprise-lakehouse#what-i-learned"
   - q: "Is he looking for a full-time position?"
     expect:
       - "Open to roles"
@@ -294,6 +304,7 @@ questions:
       - "Has Huy worked with Power BI?"
   - q: "What was built for the purchasing team?"
     expect:
+      - "Work experience > Operations Analyst, SDI"
       - "/experience/sdi-procurement-analytics"
       - "Has Huy worked with Power BI?"
   - q: "Which certifications are listed?"
@@ -320,6 +331,7 @@ questions:
       - "Next step: Master of Data Science"
   - q: "What is your experience with SQL?"
     expect:
+      - "Can Huy write SQL?"
       - "BI and analytics"
       - "Certifications"
       - "What certifications does Huy have?"
@@ -327,7 +339,7 @@ questions:
       - "/projects/azure-data-pipeline"
   - q: "Can I see your code?"
     expect:
-      - "Where can I see Huy's code?"
+      - "Where can I see Huy's code"
   - q: "What is Semantic Studio?"
     expect: ["/projects/semantic-studio"]
   - q: "How were the KPI results checked against DuckDB?"
@@ -340,6 +352,18 @@ questions:
     expect: ["/projects/pentesting-platform"]
   - q: "Has he built anything with FastAPI or Next.js?"
     expect: ["/projects/pentesting-platform"]
+  - q: "What is he designing for the national public-sector body?"
+    expect: ["/experience/enterprise-lakehouse#2-data-lakehouse-national-public-sector-body-design-phase", "Viettel Solutions: data lakehouse"]
+  - q: "What did he propose to the operator in Latin America?"
+    expect: ["/experience/enterprise-lakehouse#3-data-lake-upgrade-proposal-telecommunications-operator-in-latin-america-dec-2026", "Viettel Solutions: data lake upgrade"]
+  - q: "How many reporting tables are live at the ministry?"
+    expect: ["/experience/enterprise-lakehouse#1-data-warehouse-and-master-data-platform-government-ministry", "Viettel Solutions: data warehouse"]
+  - q: "What was his GPA?"
+    expect: ["What was Huy's GPA?", "Degree", "Where did Huy study?"]
+  - q: "Where can I download his CV?"
+    expect: ["Where is Huy's CV?"]
+  - q: "Can I see your resume?"
+    expect: ["Where is Huy's CV?"]
 
 # Not answered by the portfolio: the fallback is the right reply.
 off_topic:

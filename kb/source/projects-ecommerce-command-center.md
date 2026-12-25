@@ -8,6 +8,7 @@ anchors: yes
 A three-page Power BI dashboard for a fictional Vietnamese e-commerce and logistics business, built end to end on synthetic data.
 Period: May 2026.
 Context: Personal project · synthetic data.
+Status: Completed.
 Tools: Power BI Desktop (PBIP, PBIR, TMDL), DAX, Power Query, Python (pandas, numpy), Power BI Modeling MCP, Claude, Git.
 Code: https://github.com/MartinnCo/powerbi-command-center.
 

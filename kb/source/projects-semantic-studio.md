@@ -8,7 +8,7 @@ anchors: yes
 A browser studio for defining KPIs once and using the same number everywhere. It joins tables on a diagram, checks the model against the data, and blocks publishing while errors remain.
 Period: Dec 2026 – present.
 Context: Personal project · synthetic data.
-Status: In progress. .
+Status: In progress.
 Tools: Semantic layer, Data modelling, SQL, JavaScript, Python.
 
 ## The problem

@@ -13,6 +13,10 @@ WORD = r"[A-Za-z0-9]+(?:[+#]+)?"
 
 # Extra query words, so everyday wording finds the terms used on the site.
 SYNONYMS = {
+    "center": ("centre",),
+    "telecom": ("telecommunication",),
+    "purchasing": ("procurement", "buyer"),
+    "present": ("current", "now"),
     "dashboard": ("power", "bi"),
     "job": ("experience", "role"),
     "career": ("experience", "role"),
@@ -30,6 +34,7 @@ SYNONYMS = {
     "certified": ("certification",),
     "chatbot": ("assistant",),
     "bot": ("assistant",),
+    "resume": ("cv",),
     "ml": ("machine", "learning"),
     "ai": ("assistant", "mcp"),
     "etl": ("pipeline", "ingestion"),

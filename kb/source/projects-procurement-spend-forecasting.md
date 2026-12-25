@@ -40,7 +40,7 @@ Random Forest and Gaussian Process regression.
 ARIMA / auto-ARIMA as a classical time-series baseline.
 Neural networks: LSTM, GRU and simple RNN models in Keras.
 
-Models were evaluated with RMSE, MAE and R², and by plotting the last ten days of predictions against actual spend. XGBoost gave the best results of the models compared.
+Models were evaluated with RMSE, MAE and R², and by plotting the last ten days of predictions against actual spend. XGBoost performed best.
 
 ## What I learned
 Lag and calendar features carried most of the signal; feature importance made that visible.
