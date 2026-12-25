@@ -8,7 +8,8 @@ import numpy as np
 from model2vec import StaticModel
 from rank_bm25 import BM25Okapi
 
-from .relevance import is_related
+from .everyday import about_someone_else, as_huy, named_sections
+from .relevance import PRIVATE, is_related
 from .text import WORD, expand, tokenize
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -64,6 +65,7 @@ class Index:
         names = [c["title"] for c in self.chunks] + tools
         self.site_words = {t for name in names for t in tokenize(name)}
         self.titles = [set(tokenize(title)) for title in {c["title"] for c in self.chunks}]
+        self.by_section = {(c["title"], c["section"]): c for c in reversed(self.chunks)}
         self.bm25 = BM25Okapi([keyword_tokens(c) for c in self.chunks])
 
     def rank(self, question: str) -> tuple[list[int], float, float]:
@@ -86,6 +88,11 @@ class Index:
         return cosine >= self.HIGH or (cosine >= self.LOW and bool(known))
 
     def search(self, question: str, limit: int = 3) -> list[dict]:
+        if about_someone_else(question) or PRIVATE.search(question):
+            return []
+        question = as_huy(question)
+        if named := named_sections(question):
+            return [self.answer(self.by_section[key], question) for key in named[:limit]]
         if not is_related(question, self.site_words, self.titles):
             return []
         order, cosine, _ = self.rank(question)

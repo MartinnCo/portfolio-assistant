@@ -6,7 +6,7 @@ Backend cho ô "Ask about my work" trên https://martinnco.github.io. Nhận câ
 
 1. `scripts/export_kb.py` đọc `src/content/` của Portfolio Website, ghi ra `kb/source/`. Phần bổ sung viết tay nằm ở `kb/source/extra/`.
 2. `scripts/build_index.py` chia đoạn, tính vector, ghi `kb/build/`. Gặp từ cấm hoặc mẫu số điện thoại thì dừng.
-3. Lúc chạy, `retrieval/relevance.py` loại câu không liên quan tới Huy, công việc, kỹ năng, dự án, học vấn hay liên hệ. Phần còn lại được xếp hạng bằng BM25 và vector (model2vec `potion-base-8M`, giấy phép MIT, nằm sẵn trong `models/`), gộp bằng Reciprocal Rank Fusion. Điểm thấp thì trả câu fallback.
+3. Lúc chạy, `retrieval/everyday.py` nhận các câu đời thường ("Who is Huy?", "What are his strengths?") và trả thẳng mục có sẵn; "Martin" được hiểu là Huy. Các câu khác đi tiếp: `retrieval/relevance.py` loại câu không liên quan tới Huy, công việc, kỹ năng, dự án, học vấn hay liên hệ. Phần còn lại được xếp hạng bằng BM25 và vector (model2vec `potion-base-8M`, giấy phép MIT, nằm sẵn trong `models/`), gộp bằng Reciprocal Rank Fusion. Điểm thấp thì trả câu fallback.
 
 ## Quét từ cấm
 

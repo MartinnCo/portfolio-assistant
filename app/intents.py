@@ -2,6 +2,8 @@
 
 import re
 
+from retrieval.everyday import as_huy, named_sections, plain
+
 EMAIL = "huydcjobs@gmail.com"
 LINKEDIN = "https://www.linkedin.com/in/huy-c-36952316b/"
 GITHUB = "https://github.com/MartinnCo"
@@ -31,6 +33,20 @@ _GREETING = {
     "excerpt": "Hi! Ask me about Huy's experience, projects, skills or studies. "
     "I reply with excerpts from his portfolio.",
 }
+_THANKS = {
+    "title": "Thanks",
+    "section": "",
+    "url": "/",
+    "excerpt": "Any time! Ask me anything else about Huy's work, "
+    f"or email him at {EMAIL}.",
+}
+_ENGLISH = {
+    "title": "English only",
+    "section": "",
+    "url": "/",
+    "excerpt": "I can only search in English for now. "
+    'Try "Who is Huy?" or "What projects has he built?"',
+}
 _HELP = {
     "title": "What you can ask",
     "section": "",
@@ -47,7 +63,12 @@ _CONTACT = {
 }
 
 _INTENTS = [
-    (r"(hi|hello|hey|good (morning|afternoon|evening))( there| huy)?", _GREETING),
+    (r"(hi|hello|hey|good (morning|afternoon|evening))( there| huy)?|how are you( doing)?( today)?", _GREETING),
+    (
+        r"(ok(ay)?|great|cool|nice|good|perfect|awesome)?,? ?(thanks|thank you|thx|cheers)"
+        r"( a lot| so much| very much)?( huy)?|ok(ay)?|great|cool|nice|bye|goodbye|see you",
+        _THANKS,
+    ),
     (r"(help|what can (you|i) (answer|do|ask)( you| me)?( about)?|who are you|what are you)", _HELP),
     (
         r"(contact|email|linkedin|github)"
@@ -57,10 +78,15 @@ _INTENTS = [
     ),
 ]
 
+# Letters only Vietnamese uses, so "résumé" is still English.
+VIETNAMESE = re.compile(r"[ăđơư\u1ea0-\u1ef9]")
+
 
 def match_intent(question: str) -> list[dict] | None:
-    text = re.sub(r"\s+", " ", question.lower().replace("’", "'")).strip(" ?!.,")
+    text = plain(as_huy(question))
     for pattern, answer in _INTENTS:
         if re.fullmatch(pattern, text):
             return [answer]
+    if VIETNAMESE.search(text) and not named_sections(text):
+        return [_ENGLISH]
     return None

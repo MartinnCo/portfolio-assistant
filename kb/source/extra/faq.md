@@ -4,10 +4,16 @@ url: /
 ---
 
 ## Who is Huy Co?
-Huy is a data-focused Business Analyst with four years of experience across government, telecommunications, procurement and manufacturing, in Vietnam and the United States. He is now building toward data science and GIS.
+Huy Co, also known as Martin, is a data-focused Business Analyst with four years of experience across government, telecommunications, procurement and manufacturing, in Vietnam and the United States. He is now building toward data science and GIS.
 
 ## What is Huy working on now?
 At his present company, Viettel Solutions, Huy is Business Analyst Lead. Since May 2025 he has led a team of 10 business analysts on data platforms for government and telecommunications clients.
+
+## Which companies has Huy worked for?
+Three: Viettel Solutions as Business Analyst Lead (May 2025 – present), SDI Inc. in Los Angeles as Operations Analyst (Nov 2023 – Feb 2025), and Minth Tennessee International in Lewisburg, USA as Business Analyst (Sep 2022 – Sep 2023).
+
+## What projects has Huy built?
+Seven personal projects: Semantic Studio, Pentesting Platform, Portfolio Risk Lab, Hanoi GeoLakehouse, an end-to-end Azure data pipeline, the E-Commerce and Smart Logistics Command Center in Power BI, and Daily Procurement Spend Forecasting.
 
 ## Which projects are still in progress?
 Three personal projects: Semantic Studio (since December 2026), Pentesting Platform (since October 2026) and Hanoi GeoLakehouse (since November 2026).

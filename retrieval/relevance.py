@@ -9,7 +9,11 @@ ABOUT_YOU = re.compile(r"\b(you|your)\b", re.I)
 # "How do I become an analyst?" is about the visitor, even when it names a skill.
 ABOUT_VISITOR = re.compile(r"\b(i|my)\b", re.I)
 # Never published; the fallback gives his email instead.
-PRIVATE = re.compile(r"\bphone number\b", re.I)
+PRIVATE = re.compile(
+    r"\bphone number\b|\b(his|huy'?s|your) (phone|mobile|address)\b|\bsalary\b|\bhow old\b|\bmarried\b|\bgirlfriend\b"
+    r"|\bwhere\b.*\b(live|lives|living|based|from)\s*\??\s*$",
+    re.I,
+)
 FAVOUR = re.compile(r"\bfor me\b", re.I)
 # "What is machine learning?" asks for a definition, not for his work.
 DEFINITION = re.compile(r"\s*(what is|what are|what's|define|explain)\s+(\w+\s?){1,3}\??\s*", re.I)
@@ -29,8 +33,6 @@ TOPICS = frozenset(
 
 
 def is_related(question: str, site_words: set[str], titles: list[set[str]]) -> bool:
-    if PRIVATE.search(question):
-        return False
     if ABOUT_HUY.search(question):
         return True
     if FAVOUR.search(question):

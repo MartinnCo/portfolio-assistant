@@ -38,7 +38,10 @@ def test_fallback(client):
         ("Hi!", "Hello"),
         ("How can I contact him?", "Contact Huy"),
         ("what's his email", "Contact Huy"),
+        ("How can I reach Martin?", "Contact Huy"),
         ("What can you answer?", "What you can ask"),
+        ("Thanks!", "Thanks"),
+        ("Anh ấy làm gì?", "English only"),
     ],
 )
 def test_intents(client, q, title):

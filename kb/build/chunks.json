@@ -323,7 +323,7 @@
   "section": "Who is Huy Co?",
   "url": "/",
   "sentences": [
-   "Huy is a data-focused Business Analyst with four years of experience across government, telecommunications, procurement and manufacturing, in Vietnam and the United States.",
+   "Huy Co, also known as Martin, is a data-focused Business Analyst with four years of experience across government, telecommunications, procurement and manufacturing, in Vietnam and the United States.",
    "He is now building toward data science and GIS."
   ]
  },
@@ -335,6 +335,24 @@
   "sentences": [
    "At his present company, Viettel Solutions, Huy is Business Analyst Lead.",
    "Since May 2025 he has led a team of 10 business analysts on data platforms for government and telecommunications clients."
+  ]
+ },
+ {
+  "title": "Frequently asked questions",
+  "about": "",
+  "section": "Which companies has Huy worked for?",
+  "url": "/",
+  "sentences": [
+   "Three: Viettel Solutions as Business Analyst Lead (May 2025 – present), SDI Inc. in Los Angeles as Operations Analyst (Nov 2023 – Feb 2025), and Minth Tennessee International in Lewisburg, USA as Business Analyst (Sep 2022 – Sep 2023)."
+  ]
+ },
+ {
+  "title": "Frequently asked questions",
+  "about": "",
+  "section": "What projects has Huy built?",
+  "url": "/",
+  "sentences": [
+   "Seven personal projects: Semantic Studio, Pentesting Platform, Portfolio Risk Lab, Hanoi GeoLakehouse, an end-to-end Azure data pipeline, the E-Commerce and Smart Logistics Command Center in Power BI, and Daily Procurement Spend Forecasting."
   ]
  },
  {

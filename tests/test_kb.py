@@ -7,6 +7,7 @@ from eval import evaluate
 from scan_terms import scan
 
 from retrieval.chunking import load_chunks
+from retrieval.everyday import PROFILE, TOPICS
 from retrieval.search import BUILD, MAX_EXCERPT_CHARS, ROOT
 from retrieval.text import split_sentences
 
@@ -40,6 +41,18 @@ def test_excerpts_keep_whole_sentences(index):
         assert len(excerpt) <= MAX_EXCERPT_CHARS or excerpt in chunk["sentences"]
         assert excerpt in " ".join(chunk["sentences"])
         assert not re.search(r"\*\*|\]\(", excerpt)
+
+
+def test_everyday_sections_exist(index):
+    named = [key for _, sections in TOPICS for key in sections] + PROFILE
+    assert [key for key in named if key not in index.by_section] == []
+
+
+def test_everyday_questions_answer_first(index):
+    for question in ("Who is Huy", "Who is Martin?", "Tell me who Huy is"):
+        assert index.search(question)[0]["section"] == "Who is Huy Co?", question
+    # A named place or tool still goes to the search.
+    assert "SDI" in index.search("What did he do at SDI?")[0]["title"]
 
 
 def test_split_sentences():

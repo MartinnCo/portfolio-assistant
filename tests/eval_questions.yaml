@@ -366,6 +366,90 @@ questions:
     expect: ["Where is Huy's CV?"]
 
 # Not answered by the portfolio: the fallback is the right reply.
+  - q: "Who is Huy"
+    expect:
+      - "Who is Huy Co?"
+  - q: "Who is Martin"
+    expect:
+      - "Who is Huy Co?"
+  - q: "Who is he?"
+    expect:
+      - "Who is Huy Co?"
+  - q: "Who exactly is Huy?"
+    expect:
+      - "Who is Huy Co?"
+  - q: "Tell me about yourself"
+    expect:
+      - "Who is Huy Co?"
+  - q: "Can you introduce Huy to me?"
+    expect:
+      - "Who is Huy Co?"
+  - q: "What does he do?"
+    expect:
+      - "Who is Huy Co?"
+  - q: "Why is he called Martin?"
+    expect:
+      - "Who is Huy Co?"
+  - q: "Huy là ai?"
+    expect:
+      - "Who is Huy Co?"
+  - q: "What's his occupation?"
+    expect:
+      - "What is Huy working on now?"
+  - q: "What is Martin's job title?"
+    expect:
+      - "What is Huy working on now?"
+  - q: "Where does he work now?"
+    expect:
+      - "What is Huy working on now?"
+  - q: "Where has he worked?"
+    expect:
+      - "Which companies has Huy worked for?"
+  - q: "Tell me about his career"
+    expect:
+      - "Which companies has Huy worked for?"
+  - q: "What was his last job?"
+    expect:
+      - "Which companies has Huy worked for?"
+  - q: "martin experience"
+    expect:
+      - "Which companies has Huy worked for?"
+  - q: "Show me his projects"
+    expect:
+      - "What projects has Huy built?"
+  - q: "What has Martin built?"
+    expect:
+      - "What projects has Huy built?"
+  - q: "What are his strengths?"
+    expect:
+      - "Business analysis"
+  - q: "What is he good at?"
+    expect:
+      - "Business analysis"
+  - q: "Why should we hire him?"
+    expect:
+      - "Who is Huy Co?"
+  - q: "Is Martin open to work?"
+    expect:
+      - "Is Huy open to new roles?"
+      - "Open to roles"
+  - q: "What is he looking for?"
+    expect:
+      - "Is Huy open to new roles?"
+      - "Open to roles"
+  - q: "download resume"
+    expect:
+      - "Where is Huy's CV?"
+  - q: "What is his education?"
+    expect:
+      - "Where did Huy study?"
+  - q: "What are his achievements?"
+    expect:
+      - "ministry"
+  - q: "What tools does he use?"
+    expect:
+      - "Skills > Tools"
+
 off_topic:
   - "What is the weather in Paris today?"
   - "Write me a poem about cats"
@@ -403,3 +487,10 @@ off_topic:
   - "How much does a Tesla cost?"
   - "What is the population of Hanoi?"
   - "Do my homework"
+  - "Who is Martin Scorsese?"
+  - "Who is Martin Luther King?"
+  - "Who is Huy Nguyen?"
+  - "Where does he live?"
+  - "Where is he from?"
+  - "Who is my boss?"
+  - "Tell me about Vietnam"
