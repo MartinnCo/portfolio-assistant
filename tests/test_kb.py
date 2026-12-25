@@ -62,9 +62,16 @@ def test_never_says_where_he_lives(index):
         "Where is Huy based?",
         "Is he in New Zealand?",
         "Does he live in Hanoi?",
+        "Does he live in Auckland?",
+        "Is he moving to New Zealand?",
+        "Will he work in New Zealand?",
+        "Is he in Auckland now?",
+        "Has he been to New Zealand?",
+        "Is he a New Zealander?",
         "Where is he now?",
     ):
         assert index.search(question) == [], question
+    assert "Auckland" in index.search("What is the Auckland project?")[0]["title"]
     # Where he works and studies is on the site.
     assert index.search("Where does he work?")
     assert index.search("Where did he study?")

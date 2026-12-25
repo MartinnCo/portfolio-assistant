@@ -200,7 +200,7 @@
   "url": "/#about",
   "sentences": [
    "From February 2027, Huy will study for a Master of Data Science at the University of Waikato, with an endorsement in Artificial Intelligence and electives in GIS.",
-   "He wants to combine data engineering with machine learning and spatial analysis, the direction his Hanoi GeoLakehouse and Portfolio Risk Lab projects are taking."
+   "He wants to combine data engineering with machine learning and spatial analysis, the direction his Auckland GeoLakehouse and Portfolio Risk Lab projects are taking."
   ]
  },
  {
@@ -352,7 +352,7 @@
   "section": "What projects has Huy built?",
   "url": "/",
   "sentences": [
-   "Seven personal projects: Semantic Studio, Pentesting Platform, Portfolio Risk Lab, Hanoi GeoLakehouse, an end-to-end Azure data pipeline, the E-Commerce and Smart Logistics Command Center in Power BI, and Daily Procurement Spend Forecasting."
+   "Seven personal projects: Semantic Studio, Pentesting Platform, Portfolio Risk Lab, Auckland GeoLakehouse, an end-to-end Azure data pipeline, the E-Commerce and Smart Logistics Command Center in Power BI, and Daily Procurement Spend Forecasting."
   ]
  },
  {
@@ -361,7 +361,7 @@
   "section": "Which projects are still in progress?",
   "url": "/",
   "sentences": [
-   "Three personal projects: Semantic Studio (since December 2026), Pentesting Platform (since October 2026) and Hanoi GeoLakehouse (since November 2026)."
+   "Two personal projects: Semantic Studio (since December 2026) and Pentesting Platform (since October 2026)."
   ]
  },
  {
@@ -415,7 +415,7 @@
    "Yes.",
    "At SDI Inc. he built a self-initiated daily spend forecasting model that compared XGBoost, Random Forest, Gaussian Process, ARIMA and LSTM, GRU and RNN models, and XGBoost performed best.",
    "His Portfolio Risk Lab compares four Value at Risk methods, including Monte Carlo simulation with 100,000 paths, and backtests each on 2,479 days of market data.",
-   "His Hanoi GeoLakehouse project, still in progress, uses LightGBM to predict urban growth."
+   "His Auckland GeoLakehouse project uses LightGBM to forecast urban growth."
   ]
  },
  {
@@ -425,7 +425,7 @@
   "url": "/",
   "sentences": [
    "GIS is the direction he is moving in.",
-   "His Hanoi GeoLakehouse project, in progress, combines open satellite and map data on an H3 hexagon grid to predict urban growth.",
+   "His Auckland GeoLakehouse project combines open satellite and map data on an H3 hexagon grid to forecast urban growth.",
    "His Master of Data Science will include GIS electives."
   ]
  },
@@ -527,6 +527,51 @@
   ]
  },
  {
+  "title": "Auckland GeoLakehouse",
+  "about": "",
+  "section": "What is the Auckland GeoLakehouse project?",
+  "url": "/projects/auckland-geolakehouse",
+  "sentences": [
+   "Personal project, Nov – Dec 2026, version 1 complete.",
+   "Huy's geospatial project forecasts where mainland Auckland, New Zealand, is likely to change from non-built to built in 2025–2030 and 2030–2035, and compares the forecast with the Auckland Unitary Plan.",
+   "It also measures how much new development lies in flood plains and how close it is to a railway station."
+  ]
+ },
+ {
+  "title": "Auckland GeoLakehouse",
+  "about": "",
+  "section": "Why Auckland instead of Hanoi?",
+  "url": "/projects/auckland-geolakehouse",
+  "sentences": [
+   "The study area moved from Hanoi to Auckland because Auckland publishes plan zones and flood plains as vector data and has dated station openings."
+  ]
+ },
+ {
+  "title": "Auckland GeoLakehouse",
+  "about": "",
+  "section": "How accurate is the Auckland urban growth model?",
+  "url": "/projects/auckland-geolakehouse",
+  "sentences": [
+   "Open data (Dynamic World land cover, NASADEM terrain, Unitary Plan zones, Auckland Council flood plains, OpenStreetMap stations) lands in a raw zone and PostGIS, then moves through Apache Iceberg Bronze, Silver and Gold tables on about 40,600 H3 cells at resolution 9.",
+   "A cell becomes urban when its three-year median built share crosses 50% and grows by at least 15 points.",
+   "LightGBM was trained on 2017–2020 and tested on 2020–2023: average precision 0.277 against 0.122 for logistic regression and 0.059 for a built-share rule, and it found 58% of the new urban cells in its top 555.",
+   "Of 367 new urban cells from 2017 to 2023, 150 are mainly residential and 93 mainly rural.",
+   "44% of new urban cells touch a flood plain (at least 10% of their area), against 35% of all land cells.",
+   "Only 13% of new urban cells are within 2 km of a station."
+  ]
+ },
+ {
+  "title": "Auckland GeoLakehouse",
+  "about": "",
+  "section": "What are the limits of the Auckland forecast?",
+  "url": "/projects/auckland-geolakehouse",
+  "sentences": [
+   "Limits: the forecast is probably too high (259 expected against 111 observed in the test period), labels come from satellite data, and the model does not know plan zones or consents.",
+   "Huy set the questions, study area, label rule and test periods and ran the pipeline; he built it with Claude as an AI coding assistant.",
+   "Repo: github.com/MartinnCo/auckland-geolakehouse"
+  ]
+ },
+ {
   "title": "Pentesting Platform",
   "about": "",
   "section": "What is Pentesting Platform?",
@@ -623,7 +668,7 @@
    "Forecasting with XGBoost, Random Forest, Gaussian Process, ARIMA and LSTM, GRU and RNN models.",
    "Basic NLP such as word frequency and frequent-phrase analysis.",
    "Value at Risk with historical, parametric and Monte Carlo methods, with backtesting (Kupiec and Christoffersen tests), in the Portfolio Risk Lab.",
-   "LightGBM for spatial prediction in a project still in progress."
+   "LightGBM for spatial prediction in the Auckland GeoLakehouse."
   ]
  },
  {
@@ -643,6 +688,118 @@
   "sentences": [
    "Vietnamese (native) and English.",
    "Huy studied and worked in the United States."
+  ]
+ },
+ {
+  "title": "Auckland GeoLakehouse: Urban Growth Forecast",
+  "about": "",
+  "section": "Overview",
+  "url": "/projects/auckland-geolakehouse",
+  "sentences": [
+   "Where will Auckland build next, and does that match the plan?",
+   "A geospatial lakehouse and a LightGBM forecast on H3 hexagons, tested on a later period.",
+   "Period: Nov – Dec 2026.",
+   "Context: Personal project · open data.",
+   "Status: Completed.",
+   "Version 1.",
+   "Tools: PostGIS, Apache Iceberg (PyIceberg), DuckDB, H3, GeoPandas, Google Earth Engine, LightGBM, scikit-learn, Python (uv).",
+   "Code: https://github.com/MartinnCo/auckland-geolakehouse."
+  ]
+ },
+ {
+  "title": "Auckland GeoLakehouse: Urban Growth Forecast",
+  "about": "",
+  "section": "Question",
+  "url": "/projects/auckland-geolakehouse#question",
+  "sentences": [
+   "Which parts of mainland Auckland will change from non-built to built in 2025–2030 and 2030–2035, and does that match the Auckland Unitary Plan?",
+   "Two side questions: how much new development lies in flood plains, and how close is it to a railway station?"
+  ]
+ },
+ {
+  "title": "Auckland GeoLakehouse: Urban Growth Forecast",
+  "about": "",
+  "section": "What I built",
+  "url": "/projects/auckland-geolakehouse#what-i-built",
+  "sentences": [
+   "A geospatial lakehouse.",
+   "Open data lands in a raw zone, vector layers load into PostGIS, and everything moves through Apache Iceberg Bronze, Silver and Gold tables.",
+   "Silver fixes coordinate systems, geometry and water cells; Gold holds one row per H3 cell.",
+   "H3 hexagons as the unit.",
+   "About 40,600 cells at resolution 9, each about 0.11 km².",
+   "Google Earth Engine aggregates 10 m land cover and terrain onto the grid.",
+   "A clear label.",
+   "A cell becomes urban when its built share, as a three-year median, crosses 50% and grows by at least 15 points.",
+   "A fair test.",
+   "Trained on 2017 to 2020, tested on 2020 to 2023 with no shared images, plus spatial cross-validation.",
+   "LightGBM is compared with a logistic regression and a rule that ranks cells by built share.",
+   "Plan zones are kept out of the model, so the comparison with the plan stays independent."
+  ]
+ },
+ {
+  "title": "Auckland GeoLakehouse: Urban Growth Forecast",
+  "about": "",
+  "section": "What I built",
+  "url": "/projects/auckland-geolakehouse#what-i-built",
+  "sentences": [
+   "Plan zones are kept out of the model, so the comparison with the plan stays independent.",
+   "Three analyses on the Gold tables: forecast against plan zones, flood exposure, and rail access as stations opened, from Parnell in 2017 to the City Rail Link in 2026."
+  ]
+ },
+ {
+  "title": "Auckland GeoLakehouse: Urban Growth Forecast",
+  "about": "",
+  "section": "How far to trust it",
+  "url": "/projects/auckland-geolakehouse#how-far-to-trust-it",
+  "sentences": [
+   "The forecast for 2030 and 2035 assumes the three-year chance stays the same.",
+   "About 20% of the new urban cells fall below the limit again in 2023 to 2025, so the satellite labels still carry noise.",
+   "The model prefers rural areas that are already partly built, which may be lifestyle blocks or greenhouses."
+  ]
+ },
+ {
+  "title": "Auckland GeoLakehouse: Urban Growth Forecast",
+  "about": "",
+  "section": "How I worked with Claude",
+  "url": "/projects/auckland-geolakehouse#how-i-worked-with-claude",
+  "sentences": [
+   "I set the questions, the study area, the label rule and the test periods, made the design decisions and ran the pipeline on real data.",
+   "I built it with Claude as an AI coding assistant, which also taught me the methods step by step."
+  ]
+ },
+ {
+  "title": "Auckland GeoLakehouse: Urban Growth Forecast",
+  "about": "",
+  "section": "What comes next",
+  "url": "/projects/auckland-geolakehouse#what-comes-next",
+  "sentences": [
+   "Running the same pipeline on Spark, Sedona and Trino, and a transfer test in Hamilton, New Zealand."
+  ]
+ },
+ {
+  "title": "Auckland GeoLakehouse: Urban Growth Forecast",
+  "about": "",
+  "section": "Results",
+  "url": "/projects/auckland-geolakehouse#results",
+  "sentences": [
+   "LightGBM found 58% of the new urban cells in its top 555, against 39% for a logistic regression and 31% for a simple rule.",
+   "It was tested on 2020 to 2023, a period it had not seen.",
+   "Of 367 cells that became urban between 2017 and 2023, 150 are mainly in residential zones and 93 mainly in rural zones.",
+   "44% of the new urban cells have at least a tenth of their area in a flood plain, against 35% of all land cells.",
+   "Only 13% of the new urban cells are within 2 km of a railway station, against 39% of the cells that were already urban in 2017.",
+   "Key numbers, test period 2020 to 2023: Average precision, LightGBM (logistic 0.122): 0.277; New urban cells found in the top 555: 58%; H3 cells, resolution 9: ~40,600; Forecast cells to 2035 in mainly rural zones: 231 of 520."
+  ]
+ },
+ {
+  "title": "Auckland GeoLakehouse: Urban Growth Forecast",
+  "about": "",
+  "section": "Results",
+  "url": "/projects/auckland-geolakehouse#results",
+  "sentences": [
+   "Key numbers, test period 2020 to 2023: Average precision, LightGBM (logistic 0.122): 0.277; New urban cells found in the top 555: 58%; H3 cells, resolution 9: ~40,600; Forecast cells to 2035 in mainly rural zones: 231 of 520.",
+   "The forecast is probably too high: in the test period the model expected 259 new urban cells and 111 were observed.",
+   "Use the map to compare places, not to count cells.",
+   "Labels come from satellite land cover, not surveys, and the model does not know plan zones, consents or infrastructure."
   ]
  },
  {
@@ -740,55 +897,6 @@
    "What the dashboard shows, 2025 → 2026: Net revenue (+13.2%): $1.60M → $1.81M; Gross margin: 22.2%; Orders: 10,000; Average order value: $375; On-time delivery: 87.2%.",
    "All figures come from synthetic data generated for this project.",
    "They are not real business results."
-  ]
- },
- {
-  "title": "Hanoi GeoLakehouse: Urban Growth Forecasting",
-  "about": "",
-  "section": "Overview",
-  "url": "/#projects",
-  "sentences": [
-   "A geospatial lakehouse to predict which land in Hanoi is likely to urbanise next.",
-   "Period: Nov 2026 – present.",
-   "Status: In progress.",
-   "Design done · data ingestion next.",
-   "Tools: PostGIS, Apache Iceberg (PyIceberg), DuckDB, H3, Google Earth Engine, LightGBM (planned), Python (uv).",
-   "Code: https://github.com/MartinnCo/hanoi-geolakehouse."
-  ]
- },
- {
-  "title": "Hanoi GeoLakehouse: Urban Growth Forecasting",
-  "about": "",
-  "section": "Question",
-  "url": "/#projects",
-  "sentences": [
-   "Which areas of Hanoi are most likely to become built-up by 2030 and 2035, and how do those predictions compare with the city's land-use plan?"
-  ]
- },
- {
-  "title": "Hanoi GeoLakehouse: Urban Growth Forecasting",
-  "about": "",
-  "section": "Plan",
-  "url": "/#projects",
-  "sentences": [
-   "Satellite and open geospatial data land in a Bronze/Silver/Gold lakehouse.",
-   "Land is aggregated onto an H3 hexagon grid, features are built per cell, and a LightGBM model (with a logistic baseline and spatial cross-validation) predicts urban growth."
-  ]
- },
- {
-  "title": "Hanoi GeoLakehouse: Urban Growth Forecasting",
-  "about": "",
-  "section": "Progress",
-  "url": "/#projects",
-  "sentences": [
-   "Done: Reproducible environment: Python with uv, PostGIS, DuckDB, PyIceberg, environment check script.",
-   "Done: Repository structure, central configuration and data-flow diagrams (level 0 and 1) in Mermaid.",
-   "Done: Key design decisions logged, including keeping a raw landing zone and aggregating raster data onto the H3 grid in Google Earth Engine.",
-   "Planned: Source schema in PostGIS",
-   "Planned: Bronze, Silver and Gold tables",
-   "Planned: Ingestion and data quality",
-   "Planned: H3 feature store",
-   "Planned: Forecast model and 2030/2035 maps"
   ]
  },
  {
@@ -900,7 +1008,7 @@
   "sentences": [
    "Value at Risk (VaR) is a loss limit that should be broken only 5% or 1% of the time.",
    "For an equal-weight portfolio of seven US stocks, how large is that limit over one day and one month, and which way of estimating it can be trusted?",
-   "Open the live report to see the full answer on one page."
+   "Open the live report to see the full answer on one page, or read the Validation notes."
   ]
  },
  {

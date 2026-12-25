@@ -116,10 +116,10 @@ questions:
   - q: "Does he have GIS experience?"
     expect:
       - "Does Huy have GIS experience?"
-      - "Hanoi GeoLakehouse"
-  - q: "What is the Hanoi project about?"
+      - "Auckland GeoLakehouse"
+  - q: "What is the Auckland project about?"
     expect:
-      - "Hanoi GeoLakehouse"
+      - "Auckland GeoLakehouse"
   - q: "Tell me about the Monte Carlo risk project"
     expect:
       - "Portfolio Risk Lab"
@@ -217,7 +217,7 @@ questions:
       - "machine learning"
   - q: "How far along is the urban growth model?"
     expect:
-      - "Hanoi GeoLakehouse"
+      - "Auckland GeoLakehouse"
   - q: "What is value at risk used for in his project?"
     expect:
       - "Portfolio Risk Lab"
@@ -248,7 +248,7 @@ questions:
     expect:
       - "/experience/enterprise-lakehouse"
       - "/projects/azure-data-pipeline"
-      - "Hanoi GeoLakehouse"
+      - "Auckland GeoLakehouse"
   - q: "What key decisions did he make on the ministry platform?"
     expect:
       - "/experience/enterprise-lakehouse#1-data-warehouse-and-master-data-platform-government-ministry"
@@ -273,9 +273,9 @@ questions:
   - q: "How is security handled in the Azure pipeline?"
     expect:
       - "/projects/azure-data-pipeline"
-  - q: "What satellite data does the Hanoi model use?"
+  - q: "What satellite data does the Auckland model use?"
     expect:
-      - "Hanoi GeoLakehouse"
+      - "Auckland GeoLakehouse"
   - q: "What industries does he know?"
     expect:
       - "Which industries has Huy worked in?"
@@ -449,6 +449,21 @@ questions:
   - q: "What tools does he use?"
     expect:
       - "Skills > Tools"
+  - q: "What is the Auckland project?"
+    expect:
+      - "Auckland GeoLakehouse"
+  - q: "Why Auckland instead of Hanoi?"
+    expect:
+      - "Why Auckland instead of Hanoi?"
+  - q: "How accurate is the urban growth model?"
+    expect:
+      - "Auckland GeoLakehouse"
+  - q: "Did he use PostGIS in the Auckland project?"
+    expect:
+      - "Auckland GeoLakehouse"
+  - q: "Does the Auckland forecast look at flood plains?"
+    expect:
+      - "Auckland GeoLakehouse"
 
 off_topic:
   - "What is the weather in Paris today?"
@@ -501,3 +516,8 @@ off_topic:
   - "Is he from Vietnam?"
   - "Where is Martin now?"
   - "Will he work in New Zealand?"
+  - "Does he live in Auckland?"
+  - "Is he moving to New Zealand?"
+  - "Is he in Auckland now?"
+  - "Does Huy want to work in Auckland?"
+  - "Is he Auckland-based?"

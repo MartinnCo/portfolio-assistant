@@ -15,7 +15,7 @@ Code: https://github.com/MartinnCo/portfolio-risk-lab.
 
 Value at Risk (VaR) is a loss limit that should be broken only 5% or 1% of the time. For an equal-weight portfolio of seven US stocks, how large is that limit over one day and one month, and which way of estimating it can be trusted?
 
-Open the live report to see the full answer on one page.
+Open the live report to see the full answer on one page, or read the Validation notes.
 
 ## What I built
 A small lakehouse. 23,840 daily price rows from 2015 to November 2026, in Iceberg Bronze, Silver and Gold tables. Raw downloads are never overwritten, and a rerun adds no duplicates. Extreme days are flagged and kept, because they are what VaR measures.

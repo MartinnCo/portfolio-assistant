@@ -15,6 +15,13 @@ PRIVATE = re.compile(
     # Where he is now: "Does he live in ...?", "Is he in ...?", "Where is he?"
     r"|\b(he|huy|you) (still |now |currently )?(live|lives|living|based|located|reside|from)\b"
     r"|^\s*(is|are) (he|huy|you) (still |now |currently )?in (?!an? |the (team|office))"
+    # Where he might go. A place followed by "project" is the Auckland project, not a plan.
+    r"|\b(he|his|huy|you|your)\b.*\b(mov(e|es|ing)|relocat\w+|e?migrat\w+|settl(e|es|ing)|visa|residency|nationality)\b"
+    r"|\b(will|would|can|could|does|is|are|do|plans?|planning|wants?|going|why)\b.*\b(he|huy|you)\b.*\b(in|to|for|near)\b.*"
+    r"\b(new zealand|nz|auckland|hamilton|hanoi|vietnam)\b(?! (urban |growth )?(project|geolakehouse|lakehouse|model|forecast|map|data))"
+    r"|\b(been to|visit(ed)?|work(ed)? in|stud(y|ied) in) (new zealand|nz|auckland|hamilton)\b|\bnew zealander\b"
+    r"|\bwhere (will|would) (he|huy|you) (be|go|end up)\b"
+    r"|\b(new zealand|nz|auckland|hanoi|vietnam)[- ]based\b|\bhis (home|hometown|city|country)\b"
     r"|^\s*where(?: is|'s| are) (he|huy|you)( now| currently| today)?\s*\??\s*$",
     re.I,
 )
@@ -46,7 +53,8 @@ def is_related(question: str, site_words: set[str], titles: list[set[str]]) -> b
     if ABOUT_VISITOR.search(question):
         return False
     if DEFINITION.fullmatch(question):
-        # "What is Semantic Studio?" does name his work: every word is in one page title.
+        # "What is Semantic Studio?" and "What is the Auckland project?" do name his work:
+        # every other word is in one page title.
         asked = set(tokenize(question))
-        return len(asked) > 1 and any(asked <= title for title in titles)
+        return len(asked) > 1 and any(asked - {"project"} <= title for title in titles)
     return bool(set(tokenize(question)) & (TOPICS | site_words))

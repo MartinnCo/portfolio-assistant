@@ -13,10 +13,10 @@ At his present company, Viettel Solutions, Huy is Business Analyst Lead. Since M
 Three: Viettel Solutions as Business Analyst Lead (May 2025 – present), SDI Inc. in Los Angeles as Operations Analyst (Nov 2023 – Feb 2025), and Minth Tennessee International in Lewisburg, USA as Business Analyst (Sep 2022 – Sep 2023).
 
 ## What projects has Huy built?
-Seven personal projects: Semantic Studio, Pentesting Platform, Portfolio Risk Lab, Hanoi GeoLakehouse, an end-to-end Azure data pipeline, the E-Commerce and Smart Logistics Command Center in Power BI, and Daily Procurement Spend Forecasting.
+Seven personal projects: Semantic Studio, Pentesting Platform, Portfolio Risk Lab, Auckland GeoLakehouse, an end-to-end Azure data pipeline, the E-Commerce and Smart Logistics Command Center in Power BI, and Daily Procurement Spend Forecasting.
 
 ## Which projects are still in progress?
-Three personal projects: Semantic Studio (since December 2026), Pentesting Platform (since October 2026) and Hanoi GeoLakehouse (since November 2026).
+Two personal projects: Semantic Studio (since December 2026) and Pentesting Platform (since October 2026).
 
 ## Has Huy led a team?
 Yes. Since May 2025 he has led a team of 10 business analysts at Viettel Solutions: he assigns work, reviews deliverables, assesses performance and recruits outsourced analysts.
@@ -31,10 +31,10 @@ Yes. He wrote the SQL behind the KPIs at Minth Tennessee International and autom
 Yes. He designs data platforms with Kafka, Debezium, Spark, Airflow, Apache Iceberg, Trino and PostgreSQL. He built an end-to-end Azure pipeline on his own, and he wrote Python pipelines that extract, clean and load procurement data.
 
 ## Does Huy have machine learning experience?
-Yes. At SDI Inc. he built a self-initiated daily spend forecasting model that compared XGBoost, Random Forest, Gaussian Process, ARIMA and LSTM, GRU and RNN models, and XGBoost performed best. His Portfolio Risk Lab compares four Value at Risk methods, including Monte Carlo simulation with 100,000 paths, and backtests each on 2,479 days of market data. His Hanoi GeoLakehouse project, still in progress, uses LightGBM to predict urban growth.
+Yes. At SDI Inc. he built a self-initiated daily spend forecasting model that compared XGBoost, Random Forest, Gaussian Process, ARIMA and LSTM, GRU and RNN models, and XGBoost performed best. His Portfolio Risk Lab compares four Value at Risk methods, including Monte Carlo simulation with 100,000 paths, and backtests each on 2,479 days of market data. His Auckland GeoLakehouse project uses LightGBM to forecast urban growth.
 
 ## Does Huy have GIS experience?
-GIS is the direction he is moving in. His Hanoi GeoLakehouse project, in progress, combines open satellite and map data on an H3 hexagon grid to predict urban growth. His Master of Data Science will include GIS electives.
+GIS is the direction he is moving in. His Auckland GeoLakehouse project combines open satellite and map data on an H3 hexagon grid to forecast urban growth. His Master of Data Science will include GIS electives.
 
 ## Which industries has Huy worked in?
 Government, telecommunications, procurement and manufacturing.
