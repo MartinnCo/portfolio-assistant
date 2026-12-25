@@ -46,67 +46,17 @@
    "Role: Business Analyst Lead.",
    "Organisation: Viettel Solutions.",
    "Period: May 2025 – present.",
-   "Tools: Kafka, Debezium, Spark, Iceberg, Trino, Airflow, PostgreSQL, OpenMetadata.",
+   "Tools: Kafka, Debezium, Spark, Iceberg, Trino, Airflow, PostgreSQL, OpenMetadata."
+  ]
+ },
+ {
+  "title": "Business Analyst Lead · Viettel Solutions",
+  "about": "Viettel Solutions",
+  "section": "My role",
+  "url": "/experience/enterprise-lakehouse#my-role",
+  "sentences": [
    "I lead a team of 10 business analysts: assigning work, reviewing deliverables, assessing performance and recruiting outsourced analysts.",
-   "I have worked on three data platform engagements."
-  ]
- },
- {
-  "title": "Business Analyst Lead · Viettel Solutions",
-  "about": "Viettel Solutions",
-  "section": "1. Data warehouse and master data platform, government ministry",
-  "url": "/experience/enterprise-lakehouse#1-data-warehouse-and-master-data-platform-government-ministry",
-  "sentences": [
-   "At a glance: 3 systems live of an 18-system programme · 15 live reporting tables · 280+ source tables · 2,000+ KPI and report requirements · 390+ reporting table designs · full client sign-off",
-   "What we delivered.",
-   "The first stage joins 3 systems that did not talk to each other into one data platform.",
-   "It now feeds 15 live reporting tables that senior leaders use.",
-   "This is the first stage of a programme that covers 18 systems.",
-   "What I did",
-   "Designed end-to-end pipelines for 280+ source tables, covering ingestion, quality checks, aggregation and data sharing.",
-   "Designed the master data system that matches and merges duplicate records.",
-   "The 3 systems now share one agreed version of people records and 17 shared reference lists.",
-   "Wrote data-quality and standardisation rules that set faulty records aside and report them back to the source system for correction.",
-   "Worked with data engineers and testers to build the master data system and its test scenarios."
-  ]
- },
- {
-  "title": "Business Analyst Lead · Viettel Solutions",
-  "about": "Viettel Solutions",
-  "section": "1. Data warehouse and master data platform, government ministry",
-  "url": "/experience/enterprise-lakehouse#1-data-warehouse-and-master-data-platform-government-ministry",
-  "sentences": [
-   "Worked with data engineers and testers to build the master data system and its test scenarios.",
-   "With the BA team, translated 2,000+ KPI and report requirements into business definitions and 390+ reporting table designs.",
-   "The client signed off all of them.",
-   "Technologies: Kafka, Debezium, Spark SQL, Iceberg, HDFS, Hive Metastore, Trino, Airflow, PostgreSQL, Ranger, OpenMetadata"
-  ]
- },
- {
-  "title": "Business Analyst Lead · Viettel Solutions",
-  "about": "Viettel Solutions",
-  "section": "2. Data lakehouse, national public-sector body (design phase)",
-  "url": "/experience/enterprise-lakehouse#2-data-lakehouse-national-public-sector-body-design-phase",
-  "sentences": [
-   "At a glance: 15+ systems planned · first stage 4 systems and 91 source tables · 90 headline KPIs · 252 supporting detail views",
-   "Defined the requirements and solution design for a platform that will replace KPIs compiled by hand.",
-   "It starts with 4 systems and 91 source tables and is planned to connect 15+ systems.",
-   "With the BA team and the client, developed 90 headline KPIs and 252 supporting detail views for a leadership dashboard, including new KPIs the team proposed.",
-   "Designed a central text recognition (OCR) process with an AI platform, so scanned documents become searchable.",
-   "Designed a semantic model of shared KPI definitions, so dashboards and AI tools return the same figures.",
-   "Technologies: Debezium, Kafka, Spark, Iceberg, MinIO, Polaris, Trino, StarRocks, Airflow, Ranger, Keycloak, MCP"
-  ]
- },
- {
-  "title": "Business Analyst Lead · Viettel Solutions",
-  "about": "Viettel Solutions",
-  "section": "3. Data lake upgrade proposal, telecommunications operator in Latin America (Dec 2026)",
-  "url": "/experience/enterprise-lakehouse#3-data-lake-upgrade-proposal-telecommunications-operator-in-latin-america-dec-2026",
-  "sentences": [
-   "Assessed the client's Hadoop data lake and its daily billing ingestion jobs, and compared upgrade options.",
-   "Contributed to a phased proposal covering platform migration, daily data-quality checks, access control and a customer-churn pilot.",
-   "Technologies: Hadoop, Spark, Hive, HBase, NiFi, Kafka, Kerberos, Ranger, Trino, MLflow",
-   "*Client and project names are not shown.*"
+   "I have worked on three data platform engagements, from requirements and KPI definitions to data models, master data and data-quality rules."
   ]
  },
  {
@@ -119,15 +69,17 @@
    "Role: Business Analyst.",
    "Organisation: Minth Tennessee International (Minth Group), Lewisburg, USA.",
    "Period: Sep 2022 – Sep 2023.",
-   "Tools: SQL, Power BI, Plex ERP.",
-   "At a glance: 2 dashboards (production, finance) · about 20 work centres · Plex ERP",
-   "Worked with stakeholders to define KPIs, formulas and data fields, then wrote the SQL behind them.",
-   "This resolved figures and formulas that did not match between reports.",
-   "Introduced production and finance dashboards in Power BI.",
-   "Production shows efficiency for about 20 work centres across injection moulding, chroming, painting and assembly, calculated from cycle time, output and hours worked.",
-   "Automated SQL data extraction to report expenses by purchase order and revenue by customer shipment.",
-   "Analysed material usage to support MRP planning, minimum and maximum stock levels, and lead times.",
-   "Technologies: SQL, Power BI, Plex ERP"
+   "Tools: SQL, Power BI, Plex ERP."
+  ]
+ },
+ {
+  "title": "Business Analyst · Minth Tennessee International",
+  "about": "Minth Tennessee International (Minth Group), Lewisburg, USA",
+  "section": "My role",
+  "url": "/experience/minth-manufacturing-analytics#my-role",
+  "sentences": [
+   "I worked with stakeholders to define KPIs, formulas and data fields, then wrote the SQL behind them.",
+   "I also analysed material usage to support MRP planning, minimum and maximum stock levels, and lead times."
   ]
  },
  {
@@ -140,26 +92,17 @@
    "Role: Operations Analyst.",
    "Organisation: SDI Inc., Los Angeles, USA.",
    "Period: Nov 2023 – Feb 2025.",
-   "Tools: Python, BeautifulSoup, scikit-learn, XGBoost, Power BI, DAX, Coupa.",
-   "At a glance: 3 Power BI dashboards (weekly, monthly, yearly) · 1 source system with no direct connection · daily spend forecast for 2 sites",
-   "Developed 3 Power BI dashboards, weekly, monthly and yearly.",
-   "They were the team's first regular procurement reporting, used by buyers, operations analysts and the site manager.",
-   "Coupa had no direct connection, so I built a Python pipeline that extracts the data, cleans it and loads it into Power BI.",
-   "Automated the weekly and monthly Word reports with python-docx, then added written commentary on the results.",
-   "Analysed free-text requisitions by phrase, quantity and value to estimate demand where no material master existed."
+   "Tools: Python, BeautifulSoup, scikit-learn, XGBoost, Power BI, DAX, Coupa."
   ]
  },
  {
   "title": "Operations Analyst · SDI Inc.",
   "about": "SDI Inc., Los Angeles, USA",
-  "section": "Overview",
-  "url": "/experience/sdi-procurement-analytics",
+  "section": "My role",
+  "url": "/experience/sdi-procurement-analytics#my-role",
   "sentences": [
-   "Analysed free-text requisitions by phrase, quantity and value to estimate demand where no material master existed.",
-   "Self-initiated (Jun – Aug 2024): built a daily spend forecasting model for 2 sites to inform purchasing decisions.",
-   "XGBoost performed best, ahead of Random Forest, Gaussian Process, ARIMA and LSTM/GRU.",
-   "Company data is not published.",
-   "Technologies: Python, BeautifulSoup, scikit-learn, XGBoost, Power BI (DAX), Coupa"
+   "I built the team's first regular procurement reporting for buyers, operations analysts and the site manager.",
+   "I also analysed free-text requisitions to estimate demand, and started a daily spend forecasting project on my own initiative."
   ]
  },
  {
@@ -352,7 +295,8 @@
   "section": "What projects has Huy built?",
   "url": "/",
   "sentences": [
-   "Seven personal projects: Semantic Studio, Pentesting Platform, Portfolio Risk Lab, Auckland GeoLakehouse, an end-to-end Azure data pipeline, the E-Commerce and Smart Logistics Command Center in Power BI, and Daily Procurement Spend Forecasting."
+   "Seven personal projects: Semantic Studio, Pentesting Platform, Portfolio Risk Lab, Auckland GeoLakehouse, an end-to-end Azure data pipeline, the E-Commerce and Smart Logistics Command Center in Power BI, and Daily Procurement Spend Forecasting.",
+   "At work: a data warehouse and master data platform for a government ministry, a data lakehouse design for a public-sector body and a data lake upgrade proposal at Viettel Solutions, procurement reporting at SDI Inc., and production and finance dashboards at Minth Tennessee International."
   ]
  },
  {
@@ -361,7 +305,8 @@
   "section": "Which projects are still in progress?",
   "url": "/",
   "sentences": [
-   "Two personal projects: Semantic Studio (since December 2026) and Pentesting Platform (since October 2026)."
+   "Two personal projects: Semantic Studio (since December 2026) and Pentesting Platform (since October 2026).",
+   "At Viettel Solutions, the public-sector data lakehouse is in the design phase (since November 2026)."
   ]
  },
  {
@@ -820,19 +765,18 @@
    "Self-built end-to-end pipeline on Azure: on-premises SQL Server into a Bronze/Silver/Gold data lake, transformed with Databricks and served through Synapse to Power BI.",
    "Period: Feb 2024 – Mar 2024.",
    "Context: Guided self-study.",
-   "Tools: SQL Server, Azure Data Factory, Data Lake Storage Gen2 / Blob, Azure Databricks (PySpark), Azure Synapse Analytics, Power BI, Azure Key Vault, Microsoft Entra ID.",
-   "Source: restored the AdventureWorks sample on an on-premises SQL Server and created a login with read access for the pipeline.",
-   "Ingestion: a Data Factory pipeline uses Lookup and ForEach to copy every table into Bronze, a Data Flow filters data, and steps are chained on success and failure.",
-   "Storage: a storage account with Data Lake Gen2 / Blob containers for Bronze, Silver and Gold; chose redundancy and access tiers, and controlled access with IAM.",
-   "Transformation: Databricks PySpark notebooks, run from Data Factory, clean Bronze into Silver and shape Silver into Gold."
+   "Tools: SQL Server, Azure Data Factory, Data Lake Storage Gen2 / Blob, Azure Databricks (PySpark), Azure Synapse Analytics, Power BI, Azure Key Vault, Microsoft Entra ID."
   ]
  },
  {
   "title": "End-to-End Azure Data Pipeline",
   "about": "",
-  "section": "Overview",
-  "url": "/projects/azure-data-pipeline",
+  "section": "What I built",
+  "url": "/projects/azure-data-pipeline#what-i-built",
   "sentences": [
+   "Source: restored the AdventureWorks sample on an on-premises SQL Server and created a login with read access for the pipeline.",
+   "Ingestion: a Data Factory pipeline uses Lookup and ForEach to copy every table into Bronze, a Data Flow filters data, and steps are chained on success and failure.",
+   "Storage: a storage account with Data Lake Gen2 / Blob containers for Bronze, Silver and Gold; chose redundancy and access tiers, and controlled access with IAM.",
    "Transformation: Databricks PySpark notebooks, run from Data Factory, clean Bronze into Silver and shape Silver into Gold.",
    "Serving: a Synapse workspace on the lake; a stored procedure creates SQL views over Gold, and PySpark on a Spark pool (sized down for small files) is used for exploration.",
    "Reporting: Power BI reports read the Synapse views.",
@@ -906,6 +850,73 @@
    "What the dashboard shows, 2025 → 2026: Net revenue (+13.2%): $1.60M → $1.81M; Gross margin: 22.2%; Orders: 10,000; Average order value: $375; On-time delivery: 87.2%.",
    "All figures come from synthetic data generated for this project.",
    "They are not real business results."
+  ]
+ },
+ {
+  "title": "Production and finance dashboards on Plex ERP",
+  "about": "",
+  "section": "Overview",
+  "url": "/projects/manufacturing-dashboards",
+  "sentences": [
+   "Power BI dashboards with KPIs and SQL agreed with stakeholders.",
+   "Role: Business Analyst.",
+   "Period: Mar 2023 – May 2023.",
+   "Context: Work at Minth Tennessee International · company data not published.",
+   "Status: Completed.",
+   "Tools: SQL, Power BI, Plex ERP."
+  ]
+ },
+ {
+  "title": "Production and finance dashboards on Plex ERP",
+  "about": "",
+  "section": "What I did",
+  "url": "/projects/manufacturing-dashboards#what-i-did",
+  "sentences": [
+   "Worked with stakeholders to define KPIs, formulas and data fields, then wrote the SQL behind them.",
+   "This resolved figures and formulas that did not match between reports.",
+   "Introduced production and finance dashboards in Power BI.",
+   "Production shows efficiency for about 20 work centres across injection moulding, chroming, painting and assembly, calculated from cycle time, output and hours worked.",
+   "Automated SQL data extraction to report expenses by purchase order and revenue by customer shipment.",
+   "Analysed material usage to support MRP planning, minimum and maximum stock levels, and lead times."
+  ]
+ },
+ {
+  "title": "Data warehouse and master data platform, government ministry",
+  "about": "",
+  "section": "Overview",
+  "url": "/projects/ministry-data-platform",
+  "sentences": [
+   "One data platform for systems that did not talk to each other, with master data, quality rules and reporting tables senior leaders use.",
+   "Role: Business Analyst Lead.",
+   "Period: May 2025 – present.",
+   "Context: Client work · names not shown.",
+   "Tools: Kafka, Debezium, Spark SQL, Iceberg, HDFS, Hive Metastore, Trino, Airflow, PostgreSQL, Ranger, OpenMetadata."
+  ]
+ },
+ {
+  "title": "Data warehouse and master data platform, government ministry",
+  "about": "",
+  "section": "What we delivered",
+  "url": "/projects/ministry-data-platform#what-we-delivered",
+  "sentences": [
+   "The first stage joins 3 systems that did not talk to each other into one data platform.",
+   "It now feeds 15 live reporting tables that senior leaders use.",
+   "This is the first stage of a programme that covers 18 systems."
+  ]
+ },
+ {
+  "title": "Data warehouse and master data platform, government ministry",
+  "about": "",
+  "section": "What I did",
+  "url": "/projects/ministry-data-platform#what-i-did",
+  "sentences": [
+   "Designed end-to-end pipelines for 280+ source tables, covering ingestion, quality checks, aggregation and data sharing.",
+   "Designed the master data system that matches and merges duplicate records.",
+   "The 3 systems now share one agreed version of people records and 17 shared reference lists.",
+   "Wrote data-quality and standardisation rules that set faulty records aside and report them back to the source system for correction.",
+   "Worked with data engineers and testers to build the master data system and its test scenarios.",
+   "With the BA team, translated 2,000+ KPI and report requirements into business definitions and 390+ reporting table designs.",
+   "The client signed off all of them."
   ]
  },
  {
@@ -1005,6 +1016,7 @@
    "Four ways to estimate it, each tested against 2,479 days of real market history.",
    "Period: Nov – Dec 2026.",
    "Context: Personal project · real market data.",
+   "Status: Completed.",
    "Tools: Python (uv), NumPy, SciPy, Apache Iceberg (PyIceberg), pandas, PyArrow, Plotly, pytest, Claude, Git.",
    "Code: https://github.com/MartinnCo/portfolio-risk-lab."
   ]
@@ -1090,6 +1102,33 @@
   ]
  },
  {
+  "title": "Procurement reporting on Coupa data",
+  "about": "",
+  "section": "Overview",
+  "url": "/projects/procurement-reporting",
+  "sentences": [
+   "The team's first regular procurement reporting, from a Python pipeline to Power BI dashboards and Word reports.",
+   "Role: Operations Analyst.",
+   "Period: Jun 2024 – Oct 2024.",
+   "Context: Work at SDI Inc. · company data not published.",
+   "Status: Completed.",
+   "Tools: Python, BeautifulSoup, Power BI, DAX, Coupa, python-docx."
+  ]
+ },
+ {
+  "title": "Procurement reporting on Coupa data",
+  "about": "",
+  "section": "What I did",
+  "url": "/projects/procurement-reporting#what-i-did",
+  "sentences": [
+   "Developed 3 Power BI dashboards, weekly, monthly and yearly.",
+   "They were the team's first regular procurement reporting, used by buyers, operations analysts and the site manager.",
+   "Coupa had no direct connection, so I built a Python pipeline that extracts the data, cleans it and loads it into Power BI.",
+   "Automated the weekly and monthly Word reports with python-docx, then added written commentary on the results.",
+   "Analysed free-text requisitions by phrase, quantity and value to estimate demand where no material master existed."
+  ]
+ },
+ {
   "title": "Daily Procurement Spend Forecasting",
   "about": "",
   "section": "Overview",
@@ -1099,8 +1138,7 @@
    "Role: Self-initiated, built alone.",
    "Period: Jun 2024 – Aug 2024.",
    "Context: Self-initiated project at SDI · company data not published.",
-   "Tools: Python, pandas, scikit-learn Pipeline, XGBoost, Random Forest, Gaussian Process, ARIMA, TensorFlow/Keras (LSTM, GRU, RNN).",
-   "Part of my work at SDI."
+   "Tools: Python, pandas, scikit-learn Pipeline, XGBoost, Random Forest, Gaussian Process, ARIMA, TensorFlow/Keras (LSTM, GRU, RNN)."
   ]
  },
  {
@@ -1173,6 +1211,33 @@
   "sentences": [
    "Extend the forecast from total spend to which products are likely to be ordered next.",
    "Rebuild the pipeline on a public retail sales dataset, add time-series cross-validation and a simple forecast dashboard, and publish that version on GitHub."
+  ]
+ },
+ {
+  "title": "Data lakehouse, national public-sector body",
+  "about": "",
+  "section": "Overview",
+  "url": "/projects/public-sector-lakehouse",
+  "sentences": [
+   "Requirements and solution design for a lakehouse that will replace KPIs compiled by hand.",
+   "Role: Business Analyst Lead.",
+   "Period: Nov 2026 – present.",
+   "Context: Client work · design phase · names not shown.",
+   "Status: In progress.",
+   "Tools: Debezium, Kafka, Spark, Iceberg, MinIO, Polaris, Trino, StarRocks, Airflow, Ranger, Keycloak, MCP."
+  ]
+ },
+ {
+  "title": "Data lakehouse, national public-sector body",
+  "about": "",
+  "section": "What I did",
+  "url": "/projects/public-sector-lakehouse#what-i-did",
+  "sentences": [
+   "Defined the requirements and solution design for a platform that will replace KPIs compiled by hand.",
+   "It starts with 4 systems and 91 source tables and is planned to connect 15+ systems.",
+   "With the BA team and the client, developed 90 headline KPIs and 252 supporting detail views for a leadership dashboard, including new KPIs the team proposed.",
+   "Designed a central text recognition (OCR) process with an AI platform, so scanned documents become searchable.",
+   "Designed a semantic model of shared KPI definitions, so dashboards and AI tools return the same figures."
   ]
  },
  {
@@ -1276,6 +1341,29 @@
    "Expected answers are saved with the model, so an edit that changes a number shows up.",
    "At a glance: KPIs in the HR sample model: 20; Rows of synthetic HR data: 159,990; Checks before publishing: 9; Test queries, no differences from DuckDB: 2,882.",
    "All sample data is synthetic: 11 HR tables, 159,990 rows, 36 months."
+  ]
+ },
+ {
+  "title": "Data lake upgrade proposal, telecommunications operator in Latin America",
+  "about": "",
+  "section": "Overview",
+  "url": "/projects/telecom-data-lake-upgrade",
+  "sentences": [
+   "An assessment of a Hadoop data lake and a phased proposal to upgrade it.",
+   "Role: Business Analyst Lead.",
+   "Period: Dec 2026.",
+   "Context: Client proposal · names not shown.",
+   "Tools: Hadoop, Spark, Hive, HBase, NiFi, Kafka, Kerberos, Ranger, Trino, MLflow."
+  ]
+ },
+ {
+  "title": "Data lake upgrade proposal, telecommunications operator in Latin America",
+  "about": "",
+  "section": "What I did",
+  "url": "/projects/telecom-data-lake-upgrade#what-i-did",
+  "sentences": [
+   "Assessed the client's Hadoop data lake and its daily billing ingestion jobs, and compared upgrade options.",
+   "Contributed to a phased proposal covering platform migration, daily data-quality checks, access control and a customer-churn pilot."
   ]
  }
 ]

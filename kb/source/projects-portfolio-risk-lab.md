@@ -8,6 +8,7 @@ anchors: yes
 How much could a stock portfolio lose in a day or a month? Four ways to estimate it, each tested against 2,479 days of real market history.
 Period: Nov – Dec 2026.
 Context: Personal project · real market data.
+Status: Completed.
 Tools: Python (uv), NumPy, SciPy, Apache Iceberg (PyIceberg), pandas, PyArrow, Plotly, pytest, Claude, Git.
 Code: https://github.com/MartinnCo/portfolio-risk-lab.
 

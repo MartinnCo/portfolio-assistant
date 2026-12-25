@@ -14,9 +14,10 @@ Three: Viettel Solutions as Business Analyst Lead (May 2025 – present), SDI In
 
 ## What projects has Huy built?
 Seven personal projects: Semantic Studio, Pentesting Platform, Portfolio Risk Lab, Auckland GeoLakehouse, an end-to-end Azure data pipeline, the E-Commerce and Smart Logistics Command Center in Power BI, and Daily Procurement Spend Forecasting.
+At work: a data warehouse and master data platform for a government ministry, a data lakehouse design for a public-sector body and a data lake upgrade proposal at Viettel Solutions, procurement reporting at SDI Inc., and production and finance dashboards at Minth Tennessee International.
 
 ## Which projects are still in progress?
-Two personal projects: Semantic Studio (since December 2026) and Pentesting Platform (since October 2026).
+Two personal projects: Semantic Studio (since December 2026) and Pentesting Platform (since October 2026). At Viettel Solutions, the public-sector data lakehouse is in the design phase (since November 2026).
 
 ## Has Huy led a team?
 Yes. Since May 2025 he has led a team of 10 business analysts at Viettel Solutions: he assigns work, reviews deliverables, assesses performance and recruits outsourced analysts.

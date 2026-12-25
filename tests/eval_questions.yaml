@@ -6,13 +6,18 @@ questions:
     expect:
       - "Viettel Solutions: data lakehouse"
       - "/experience/enterprise-lakehouse"
+      - "/projects/ministry-data-platform"
+      - "/projects/public-sector-lakehouse"
+      - "/projects/telecom-data-lake-upgrade"
   - q: "Has he used Power BI?"
     expect:
       - "Has Huy worked with Power BI?"
       - "BI and analytics"
       - "/projects/ecommerce-command-center"
       - "/experience/sdi-procurement-analytics"
+      - "/projects/procurement-reporting"
       - "/experience/minth-manufacturing-analytics"
+      - "/projects/manufacturing-dashboards"
   - q: "How can I contact him?"
     expect:
       - "contact"
@@ -34,10 +39,16 @@ questions:
       - "Has Huy led a team?"
       - "Business analysis"
       - "/experience/enterprise-lakehouse"
+      - "/projects/ministry-data-platform"
+      - "/projects/public-sector-lakehouse"
+      - "/projects/telecom-data-lake-upgrade"
   - q: "What is his current job?"
     expect:
       - "What is Huy working on now?"
       - "/experience/enterprise-lakehouse"
+      - "/projects/ministry-data-platform"
+      - "/projects/public-sector-lakehouse"
+      - "/projects/telecom-data-lake-upgrade"
   - q: "Is he open to new roles?"
     expect:
       - "Open to roles"
@@ -49,6 +60,9 @@ questions:
     expect:
       - "Data engineering"
       - "/experience/enterprise-lakehouse"
+      - "/projects/ministry-data-platform"
+      - "/projects/public-sector-lakehouse"
+      - "/projects/telecom-data-lake-upgrade"
       - "Does Huy have data engineering experience?"
   - q: "What experience does he have with Azure?"
     expect:
@@ -63,11 +77,13 @@ questions:
       - "Certifications"
       - "What certifications does Huy have?"
       - "/experience/minth-manufacturing-analytics"
+      - "/projects/manufacturing-dashboards"
   - q: "What Python libraries does he use?"
     expect:
       - "Python and machine learning"
       - "/projects/procurement-spend-forecasting"
       - "/experience/sdi-procurement-analytics"
+      - "/projects/procurement-reporting"
   - q: "Does he have machine learning experience?"
     expect:
       - "Does Huy have machine learning experience?"
@@ -98,20 +114,25 @@ questions:
   - q: "Has he worked in manufacturing?"
     expect:
       - "/experience/minth-manufacturing-analytics"
+      - "/projects/manufacturing-dashboards"
       - "Which industries has Huy worked in?"
   - q: "How did he measure efficiency across work centers?"
     expect:
       - "/experience/minth-manufacturing-analytics"
+      - "/projects/manufacturing-dashboards"
       - "Work experience > Business Analyst, Minth"
   - q: "What did he do at SDI?"
     expect:
       - "/experience/sdi-procurement-analytics"
+      - "/projects/procurement-reporting"
   - q: "How did he get data out of Coupa?"
     expect:
       - "/experience/sdi-procurement-analytics"
+      - "/projects/procurement-reporting"
   - q: "Why did he choose Python for the pipeline?"
     expect:
       - "/experience/sdi-procurement-analytics"
+      - "/projects/procurement-reporting"
       - "Work experience > Operations Analyst, SDI"
   - q: "Does he have GIS experience?"
     expect:
@@ -148,29 +169,35 @@ questions:
   - q: "What is master data management in the lakehouse?"
     expect:
       - "Skills > Business analysis"
-      - "/experience/enterprise-lakehouse#1-data-warehouse-and-master-data-platform-government-ministry"
+      - "/projects/ministry-data-platform"
       - "Viettel Solutions: data warehouse"
   - q: "How do dashboards and AI tools return the same figures?"
     expect:
-      - "/experience/enterprise-lakehouse#2-data-lakehouse-national-public-sector-body-design-phase"
+      - "/projects/public-sector-lakehouse"
       - "Viettel Solutions: data lakehouse"
       - "/projects/semantic-studio"
   - q: "How many source systems did the lakehouse have?"
     expect:
       - "/experience/enterprise-lakehouse"
+      - "/projects/ministry-data-platform"
+      - "/projects/public-sector-lakehouse"
+      - "/projects/telecom-data-lake-upgrade"
       - "Viettel Solutions: data warehouse"
       - "Viettel Solutions: data lakehouse"
   - q: "What business analysis skills does he have?"
     expect:
       - "Business analysis"
       - "/experience/enterprise-lakehouse"
+      - "/projects/ministry-data-platform"
+      - "/projects/public-sector-lakehouse"
+      - "/projects/telecom-data-lake-upgrade"
   - q: "Where can I see his code?"
     expect:
       - "Where can I see Huy's code"
       - "GitHub"
   - q: "Has he worked with telecom companies?"
     expect:
-      - "/experience/enterprise-lakehouse#3-data-lake-upgrade-proposal-telecommunications-operator-in-latin-america-dec-2026"
+      - "/projects/telecom-data-lake-upgrade"
       - "Viettel Solutions: data lake upgrade"
       - "Which industries has Huy worked in?"
   - q: "Does he use AI tools like Claude?"
@@ -181,21 +208,27 @@ questions:
   - q: "Has he automated any reports?"
     expect:
       - "/experience/sdi-procurement-analytics"
+      - "/projects/procurement-reporting"
       - "/experience/minth-manufacturing-analytics"
+      - "/projects/manufacturing-dashboards"
 
   # Written later to check the ranking on questions it was not tuned on.
   - q: "What was his role on the government data platform?"
     expect:
       - "Viettel Solutions: data warehouse"
       - "/experience/enterprise-lakehouse"
+      - "/projects/ministry-data-platform"
+      - "/projects/public-sector-lakehouse"
+      - "/projects/telecom-data-lake-upgrade"
       - "Has Huy led a team?"
   - q: "How did they check data quality?"
     expect:
-      - "/experience/enterprise-lakehouse#1-data-warehouse-and-master-data-platform-government-ministry"
+      - "/projects/ministry-data-platform"
       - "Viettel Solutions: data warehouse"
   - q: "Tell me about his work at Minth"
     expect:
       - "/experience/minth-manufacturing-analytics"
+      - "/projects/manufacturing-dashboards"
   - q: "What did Huy build in Azure Data Factory?"
     expect:
       - "/projects/azure-data-pipeline"
@@ -227,11 +260,13 @@ questions:
   - q: "Has he worked with ERP systems?"
     expect:
       - "/experience/minth-manufacturing-analytics"
+      - "/projects/manufacturing-dashboards"
       - "Which industries"
       - "Who is Huy Co?"
   - q: "What were the results of the procurement dashboards?"
     expect:
       - "/experience/sdi-procurement-analytics"
+      - "/projects/procurement-reporting"
   - q: "Is this a chatbot?"
     expect:
       - "How does this assistant work?"
@@ -240,21 +275,27 @@ questions:
       - "BI and analytics"
       - "Tools"
       - "/experience/sdi-procurement-analytics"
+      - "/projects/procurement-reporting"
       - "/experience/minth-manufacturing-analytics"
+      - "/projects/manufacturing-dashboards"
       - "Has Huy worked with Power BI?"
       - "/projects/ecommerce-command-center"
   - q: "Who were the users of the dashboards at SDI?"
     expect:
       - "/experience/sdi-procurement-analytics"
+      - "/projects/procurement-reporting"
       - "Has Huy worked with Power BI?"
   - q: "What is the bronze silver gold architecture he worked on?"
     expect:
       - "/experience/enterprise-lakehouse"
+      - "/projects/ministry-data-platform"
+      - "/projects/public-sector-lakehouse"
+      - "/projects/telecom-data-lake-upgrade"
       - "/projects/azure-data-pipeline"
       - "Auckland GeoLakehouse"
   - q: "What key decisions did he make on the ministry platform?"
     expect:
-      - "/experience/enterprise-lakehouse#1-data-warehouse-and-master-data-platform-government-ministry"
+      - "/projects/ministry-data-platform"
       - "Viettel Solutions: data warehouse"
   - q: "Does he have a bachelor's degree?"
     expect:
@@ -268,6 +309,7 @@ questions:
   - q: "Has he used Plex?"
     expect:
       - "/experience/minth-manufacturing-analytics"
+      - "/projects/manufacturing-dashboards"
       - "Has Huy worked with Power BI?"
   - q: "Did LSTM beat XGBoost?"
     expect:
@@ -293,6 +335,9 @@ questions:
     expect:
       - "What is Huy working on now?"
       - "/experience/enterprise-lakehouse"
+      - "/projects/ministry-data-platform"
+      - "/projects/public-sector-lakehouse"
+      - "/projects/telecom-data-lake-upgrade"
   - q: "Which tools were used in the Azure pipeline?"
     expect:
       - "/projects/azure-data-pipeline"
@@ -302,6 +347,7 @@ questions:
   - q: "Any experience with ERP data?"
     expect:
       - "/experience/minth-manufacturing-analytics"
+      - "/projects/manufacturing-dashboards"
       - "Which industries"
       - "Who is Huy Co?"
       - "Has Huy worked with Power BI?"
@@ -309,6 +355,7 @@ questions:
     expect:
       - "Work experience > Operations Analyst, SDI"
       - "/experience/sdi-procurement-analytics"
+      - "/projects/procurement-reporting"
       - "Has Huy worked with Power BI?"
   - q: "Which certifications are listed?"
     expect:
@@ -321,6 +368,9 @@ questions:
   - q: "What data quality checks were in the lakehouse?"
     expect:
       - "/experience/enterprise-lakehouse"
+      - "/projects/ministry-data-platform"
+      - "/projects/public-sector-lakehouse"
+      - "/projects/telecom-data-lake-upgrade"
   - q: "Which languages are spoken?"
     expect:
       - "Languages"
@@ -339,6 +389,7 @@ questions:
       - "Certifications"
       - "What certifications does Huy have?"
       - "/experience/minth-manufacturing-analytics"
+      - "/projects/manufacturing-dashboards"
       - "/projects/azure-data-pipeline"
   - q: "Can I see your code?"
     expect:

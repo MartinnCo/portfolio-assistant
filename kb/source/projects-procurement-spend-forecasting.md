@@ -10,8 +10,6 @@ Role: Self-initiated, built alone.
 Period: Jun 2024 – Aug 2024.
 Context: Self-initiated project at SDI · company data not published.
 Tools: Python, pandas, scikit-learn Pipeline, XGBoost, Random Forest, Gaussian Process, ARIMA, TensorFlow/Keras (LSTM, GRU, RNN).
-Part of my work at SDI.
-
 
 ## Problem
 
