@@ -61,6 +61,7 @@ class Index:
         tools = [s for c in self.chunks for s in c["sentences"] if s.startswith("Tools: ")]
         names = [c["title"] for c in self.chunks] + tools
         self.site_words = {t for name in names for t in tokenize(name)}
+        self.titles = [set(tokenize(title)) for title in {c["title"] for c in self.chunks}]
         self.bm25 = BM25Okapi([keyword_tokens(c) for c in self.chunks])
 
     def rank(self, question: str) -> tuple[list[int], float, float]:
@@ -83,7 +84,7 @@ class Index:
         return cosine >= self.HIGH or (cosine >= self.LOW and bool(known))
 
     def search(self, question: str, limit: int = 3) -> list[dict]:
-        if not is_related(question, self.site_words):
+        if not is_related(question, self.site_words, self.titles):
             return []
         order, cosine, _ = self.rank(question)
         if not self.is_confident(question, cosine):

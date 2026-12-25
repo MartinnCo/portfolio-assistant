@@ -122,7 +122,7 @@ questions:
       - "Portfolio Risk Lab"
   - q: "Which projects are still in progress?"
     expect:
-      - "Hanoi GeoLakehouse"
+      - "Which projects are still in progress?"
   - q: "Which VaR method passed the backtest?"
     expect:
       - "Portfolio Risk Lab"
@@ -328,6 +328,18 @@ questions:
   - q: "Can I see your code?"
     expect:
       - "Where can I see Huy's code?"
+  - q: "What is Semantic Studio?"
+    expect: ["/projects/semantic-studio"]
+  - q: "How were the KPI results checked against DuckDB?"
+    expect: ["/projects/semantic-studio"]
+  - q: "Is the HR data in Semantic Studio real?"
+    expect: ["/projects/semantic-studio"]
+  - q: "What does the pentesting platform do?"
+    expect: ["/projects/pentesting-platform"]
+  - q: "How does the lab keep scans inside its own network?"
+    expect: ["/projects/pentesting-platform"]
+  - q: "Has he built anything with FastAPI or Next.js?"
+    expect: ["/projects/pentesting-platform"]
 
 # Not answered by the portfolio: the fallback is the right reply.
 off_topic:

@@ -40,7 +40,7 @@ def sentence(label: str, value) -> str:
 def export_entry(path: Path, kind: str) -> None:
     data, body = read(path)
     # Same rule as hasDetailPage on the site: these have no page of their own.
-    has_page = not (data.get("status") and data.get("repo"))
+    has_page = not (data.get("status") and data.get("repo") and not data.get("gallery"))
     url = f"/{kind}/{path.stem}" if has_page else "/#projects"
     overview = [
         data["summary"],
@@ -63,7 +63,7 @@ def export_entry(path: Path, kind: str) -> None:
     if results := data.get("results"):
         stats = "; ".join(f"{s['label']}: {s['value']}" for s in results["stats"])
         lines = [*results["points"], f"{results['statsTitle']} {stats}.", results["note"]]
-        parts.append("## Results\n" + "\n".join(lines))
+        parts.append(f"## {results.get('heading', 'Results')}\n" + "\n".join(lines))
     write(f"{kind}-{path.stem}.md", data["title"], url, "\n\n".join(parts), has_page, data.get("client", ""))
 
 

@@ -9,6 +9,9 @@ Huy is a data-focused Business Analyst with more than four years of experience a
 ## What is Huy working on now?
 Huy is the BA Lead on a national government data lakehouse at Viettel Solutions. Since May 2025 he has led a 10-person BA team covering 18 source systems and more than 2,000 KPI and report requirements.
 
+## Which projects are still in progress?
+Three personal projects: Semantic Studio (since December 2026), Pentesting Platform (since October 2026) and Hanoi GeoLakehouse (since November 2026).
+
 ## Has Huy led a team?
 Yes. Since May 2025 he has led a 10-person business analysis team on the government data lakehouse project.
 

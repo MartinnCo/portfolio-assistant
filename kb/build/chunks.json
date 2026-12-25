@@ -448,6 +448,15 @@
  {
   "title": "Frequently asked questions",
   "about": "",
+  "section": "Which projects are still in progress?",
+  "url": "/",
+  "sentences": [
+   "Three personal projects: Semantic Studio (since December 2026), Pentesting Platform (since October 2026) and Hanoi GeoLakehouse (since November 2026)."
+  ]
+ },
+ {
+  "title": "Frequently asked questions",
+  "about": "",
   "section": "Has Huy led a team?",
   "url": "/",
   "sentences": [
@@ -585,6 +594,61 @@
   "sentences": [
    "It searches the content of this website and returns the most relevant excerpts with links.",
    "It does not use a large language model, and questions are not stored."
+  ]
+ },
+ {
+  "title": "Pentesting Platform",
+  "about": "",
+  "section": "What is Pentesting Platform?",
+  "url": "/projects/pentesting-platform",
+  "sentences": [
+   "Personal project, Oct 2026 – present, in progress.",
+   "A private practice lab for penetration testing.",
+   "It starts a set of weak targets, gives VPN access through WireGuard, runs Nmap scans and ties findings to evidence.",
+   "Each lab has its own network with no route to the internet, the host or another lab, and every scan passes 5 scope checks (API, database, worker, a live network comparison, and the scan container's own network).",
+   "The browser creates the WireGuard key pair and sends only the public key.",
+   "It has 129 automated backend tests."
+  ]
+ },
+ {
+  "title": "Pentesting Platform",
+  "about": "",
+  "section": "What works today in Pentesting Platform?",
+  "url": "/projects/pentesting-platform",
+  "sentences": [
+   "Working today on a local machine: labs, WireGuard access and Nmap scans.",
+   "Next: saved findings and notes, packet capture, HTTP proxy, sign-in and online hosting.",
+   "Built with Next.js, TypeScript, FastAPI, PostgreSQL, Docker, WireGuard, nftables and Nmap.",
+   "The platform scans only its own lab containers.",
+   "Huy set the scope rules, the isolation design and the checks; Claude Code wrote the code and tests.",
+   "The repo will be public."
+  ]
+ },
+ {
+  "title": "Semantic Studio",
+  "about": "",
+  "section": "What is Semantic Studio?",
+  "url": "/projects/semantic-studio",
+  "sentences": [
+   "Personal project, Dec 2026 – present, in progress.",
+   "Semantic Studio is a browser semantic layer.",
+   "You add CSV or Excel tables, join them on a diagram, and define KPIs as sentences, for example \"distinct count of employee code in month-end headcount, on the last date of the period\".",
+   "Nine checks run on the data and block publishing while errors remain, such as double counting, ambiguous joins, missing fields and rates that are summed.",
+   "Dashboards and answers are computed from the same KPI definitions.",
+   "Ask matches questions by keywords today, not with an AI model."
+  ]
+ },
+ {
+  "title": "Semantic Studio",
+  "about": "",
+  "section": "How are Semantic Studio's numbers checked?",
+  "url": "/projects/semantic-studio",
+  "sentences": [
+   "The numbers are checked against DuckDB: 2,882 test queries (1,904 HR and 978 retail) with no differences.",
+   "A separate Python script recomputes the 20 HR KPIs.",
+   "All sample data is synthetic: 11 HR tables, 159,990 rows, 36 months.",
+   "It runs entirely in the browser; a Flask API, PostgreSQL and a self-hosted Hugging Face chatbot are planned.",
+   "Huy set the problem, the model rules and the checks; Claude Code wrote the code and tests."
   ]
  },
  {
@@ -797,6 +861,93 @@
   ]
  },
  {
+  "title": "Pentesting Platform",
+  "about": "",
+  "section": "Overview",
+  "url": "/projects/pentesting-platform",
+  "sentences": [
+   "A private practice lab for penetration testing.",
+   "Start a set of weak targets, connect over VPN, scan them, and tie each finding to evidence.",
+   "Period: Oct 2026 – present.",
+   "Context: Personal project · scans only its own lab containers.",
+   "Status: In progress. .",
+   "Tools: Next.js, TypeScript, FastAPI, PostgreSQL, Docker, WireGuard, Nmap."
+  ]
+ },
+ {
+  "title": "Pentesting Platform",
+  "about": "",
+  "section": "The problem",
+  "url": "/projects/pentesting-platform#the-problem",
+  "sentences": [
+   "Port scans and exploits belong only on systems you are allowed to test.",
+   "Building a safe lab by hand means setting up containers, networks and a VPN, then keeping results in separate tools.",
+   "This platform sets up the lab, blocks scans outside it, and keeps targets, tools and evidence in one workspace."
+  ]
+ },
+ {
+  "title": "Pentesting Platform",
+  "about": "",
+  "section": "How it works",
+  "url": "/projects/pentesting-platform#how-it-works",
+  "sentences": [
+   "The flow runs from an empty workspace to a cleaned-up lab.",
+   "Every scan is checked before it is queued and again before it starts.",
+   "The image at the top is a real scan of the sample lab: two hosts and two open ports in 48 seconds."
+  ]
+ },
+ {
+  "title": "Pentesting Platform",
+  "about": "",
+  "section": "Decisions that shaped it",
+  "url": "/projects/pentesting-platform#decisions-that-shaped-it",
+  "sentences": [
+   "Isolation comes from the network.",
+   "Each lab has its own internal network and WireGuard gateway.",
+   "Targets have no route to the internet, the host or another lab.",
+   "Scope is checked five times.",
+   "The API, the database and the worker each refuse a target outside the lab.",
+   "The worker then compares the real network with the scope, and the scan container can reach nothing else.",
+   "The VPN key stays with the user.",
+   "The browser creates the WireGuard key pair and sends only the public key to the server.",
+   "One database, no separate queue.",
+   "PostgreSQL also holds the job queue, so a scan, its job and its audit entry are saved together or not at all."
+  ]
+ },
+ {
+  "title": "Pentesting Platform",
+  "about": "",
+  "section": "Built with",
+  "url": "/projects/pentesting-platform#built-with",
+  "sentences": [
+   "Next.js, TypeScript and Tailwind CSS for the interface.",
+   "Python, FastAPI and PostgreSQL for the backend.",
+   "Docker, WireGuard, nftables and Nmap for the labs."
+  ]
+ },
+ {
+  "title": "Pentesting Platform",
+  "about": "",
+  "section": "How it was built",
+  "url": "/projects/pentesting-platform#how-it-was-built",
+  "sentences": [
+   "I defined the scope rules, the isolation design and the checks.",
+   "Claude Code wrote the code and tests."
+  ]
+ },
+ {
+  "title": "Pentesting Platform",
+  "about": "",
+  "section": "Where it stands",
+  "url": "/projects/pentesting-platform#where-it-stands",
+  "sentences": [
+   "Working, all on a local machine: start, stop, reset and automatic expiry of labs; WireGuard access, one gateway per lab; Nmap scans with service detection; lab workspace on desktop and phone.",
+   "Next: saved findings, notes and flags; packet capture, then HTTP proxy and repeater; sign-in, reports and online hosting.",
+   "At a glance: Checks that keep a scan inside its lab: 5; Private network for every lab: 1; Database tables, separated by workspace: 20; Automated backend tests: 129.",
+   "The platform scans only its own lab containers."
+  ]
+ },
+ {
   "title": "Portfolio Risk Lab: Monte Carlo VaR",
   "about": "",
   "section": "Overview",
@@ -974,6 +1125,109 @@
   "sentences": [
    "Extend the forecast from total spend to which products are likely to be ordered next.",
    "Rebuild the pipeline on a public retail sales dataset, add time-series cross-validation and a simple forecast dashboard, and publish that version on GitHub."
+  ]
+ },
+ {
+  "title": "Semantic Studio",
+  "about": "",
+  "section": "Overview",
+  "url": "/projects/semantic-studio",
+  "sentences": [
+   "A browser studio for defining KPIs once and using the same number everywhere.",
+   "It joins tables on a diagram, checks the model against the data, and blocks publishing while errors remain.",
+   "Period: Dec 2026 – present.",
+   "Context: Personal project · synthetic data.",
+   "Status: In progress. .",
+   "Tools: Semantic layer, Data modelling, SQL, JavaScript, Python."
+  ]
+ },
+ {
+  "title": "Semantic Studio",
+  "about": "",
+  "section": "The problem",
+  "url": "/projects/semantic-studio#the-problem",
+  "sentences": [
+   "In the HR sample, month-end headcount has one row per employee.",
+   "Joined to position history, 2,155 rows become 2,603, because an employee who changed jobs has several history rows.",
+   "Counts, sums and averages then include those people more than once.",
+   "The query runs, the chart looks normal, and the number is wrong.",
+   "When every report writes its own SQL, the same mistake repeats and is hard to spot.",
+   "Semantic Studio keeps joins, KPI definitions and allowed breakdowns in one model, and every chart or answer is computed from it."
+  ]
+ },
+ {
+  "title": "Semantic Studio",
+  "about": "",
+  "section": "How it works",
+  "url": "/projects/semantic-studio#how-it-works",
+  "sentences": [
+   "The designer adds CSV or Excel files.",
+   "The Studio detects types and keys.",
+   "The designer joins tables on a diagram and defines KPIs as sentences.",
+   "The Studio computes each result and writes its SQL.",
+   "Each KPI is reviewed.",
+   "Ask only uses reviewed or certified KPIs.",
+   "Nine checks run on the data.",
+   "An error blocks publishing and sends the designer back to the join or the KPI.",
+   "Publishing freezes a version that can be restored.",
+   "The model exports as YAML."
+  ]
+ },
+ {
+  "title": "Semantic Studio",
+  "about": "",
+  "section": "What it does",
+  "url": "/projects/semantic-studio#what-it-does",
+  "sentences": [
+   "Model the data on a diagram.",
+   "Drag from one field to another to join tables, or accept a suggested join.",
+   "Define a KPI as a sentence.",
+   "For example: \"Distinct count of employee code in month-end headcount, on the last date of the period.\" Ratios, formulas and monthly averages work too.",
+   "Block wrong numbers.",
+   "Checks catch double counting, ambiguous joins, missing fields, rates that are summed, and saved questions whose answer has changed.",
+   "See the impact before a change.",
+   "Simulate losing a field and trace the joins, KPIs, charts and questions that depend on it.",
+   "Use the numbers.",
+   "Dashboards are built from the model's KPIs.",
+   "A second sample, retail sales, runs on the same engine.",
+   "Ask, and see the source.",
+   "Each answer shows its KPI, review status and SQL.",
+   "If no KPI matches, it says so.",
+   "Matching uses keywords today, not an AI model."
+  ]
+ },
+ {
+  "title": "Semantic Studio",
+  "about": "",
+  "section": "Next",
+  "url": "/projects/semantic-studio#next",
+  "sentences": [
+   "Flask API and a PostgreSQL connection",
+   "Chatbot on a self-hosted Hugging Face model",
+   "Sign-in and user roles"
+  ]
+ },
+ {
+  "title": "Semantic Studio",
+  "about": "",
+  "section": "How it was built",
+  "url": "/projects/semantic-studio#how-it-was-built",
+  "sentences": [
+   "I defined the problem, the model rules, the nine checks and how results are verified.",
+   "Claude Code wrote the code and tests."
+  ]
+ },
+ {
+  "title": "Semantic Studio",
+  "about": "",
+  "section": "How the numbers are checked",
+  "url": "/projects/semantic-studio#how-the-numbers-are-checked",
+  "sentences": [
+   "1,904 HR and 978 retail queries compared with DuckDB running the SQL the Studio writes: no differences (24 Dec 2026).",
+   "A separate Python script computes the 20 HR KPIs without reading the model.",
+   "Expected answers are saved with the model, so an edit that changes a number shows up.",
+   "At a glance: KPIs in the HR sample model: 20; Rows of synthetic HR data: 159,990; Checks before publishing: 9; Test queries, no differences from DuckDB: 2,882.",
+   "All sample data is synthetic: 11 HR tables, 159,990 rows, 36 months."
   ]
  }
 ]

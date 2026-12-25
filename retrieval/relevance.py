@@ -8,6 +8,8 @@ ABOUT_HUY = re.compile(r"\b(he|him|his|huy)\b", re.I)
 ABOUT_YOU = re.compile(r"\b(you|your)\b", re.I)
 # "How do I become an analyst?" is about the visitor, even when it names a skill.
 ABOUT_VISITOR = re.compile(r"\b(i|my)\b", re.I)
+# Never published; the fallback gives his email instead.
+PRIVATE = re.compile(r"\bphone number\b", re.I)
 FAVOUR = re.compile(r"\bfor me\b", re.I)
 # "What is machine learning?" asks for a definition, not for his work.
 DEFINITION = re.compile(r"\s*(what is|what are|what's|define|explain)\s+(\w+\s?){1,3}\??\s*", re.I)
@@ -26,13 +28,19 @@ TOPICS = frozenset(
 )
 
 
-def is_related(question: str, site_words: set[str]) -> bool:
+def is_related(question: str, site_words: set[str], titles: list[set[str]]) -> bool:
+    if PRIVATE.search(question):
+        return False
     if ABOUT_HUY.search(question):
         return True
     if FAVOUR.search(question):
         return False
     if ABOUT_YOU.search(question):
         return True
-    if ABOUT_VISITOR.search(question) or DEFINITION.fullmatch(question):
+    if ABOUT_VISITOR.search(question):
         return False
+    if DEFINITION.fullmatch(question):
+        # "What is Semantic Studio?" does name his work: every word is in one page title.
+        asked = set(tokenize(question))
+        return len(asked) > 1 and any(asked <= title for title in titles)
     return bool(set(tokenize(question)) & (TOPICS | site_words))
